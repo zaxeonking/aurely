@@ -1,6 +1,6 @@
 // Halaman tautan gabung Listen Together: https://<domain>/t/<kode>  (vercel.json: /t/:code -> /api/t?code=:code).
 // TANPA basis data: room hidup singkat dan dipegang Worker Cloudflare, jadi halaman ini hanya menampilkan kode dan tombol
-// "Buka di Aurely" (musicverse://t/<kode>; di Chrome Android lewat intent://). Tautan hanya MEMBUKA lembar di app;
+// "Buka di Aurely" (aurely://t/<kode>; di Chrome Android lewat intent://). Tautan hanya MEMBUKA lembar di app;
 // pengguna tetap mengetuk Gabung di sana. Cadangan: unduh app. Kode = 6 karakter alfabet bagikan (tanpa i, l, o, 0, 1).
 import { SITE, esc } from './_share.mjs';
 
@@ -65,10 +65,10 @@ a.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 ${body}
 </main>
 <script>
-// Chrome Android: intent:// membuka app bila terpasang, bila tidak jatuh ke halaman unduh. Peramban lain memakai musicverse://.
+// Chrome Android: intent:// membuka app bila terpasang, bila tidak jatuh ke halaman unduh. Peramban lain memakai aurely://.
 (function(){var a=document.getElementById('open');if(!a)return;
 if(/Android/i.test(navigator.userAgent)){var fb=encodeURIComponent(location.origin+'/');
-a.href='intent://t/${esc(code || '')}#Intent;scheme=musicverse;package=${APP_ID};S.browser_fallback_url='+fb+';end';}})();
+a.href='intent://t/${esc(code || '')}#Intent;scheme=aurely;package=${APP_ID};S.browser_fallback_url='+fb+';end';}})();
 </script>
 </body>
 </html>`;
@@ -100,7 +100,7 @@ export default function handler(req, res) {
 <p>Room hanya hidup selama host masih di dalamnya.</p>
 </section>
 <div class="btns">
-<a id="open" class="btn main" href="musicverse://t/${esc(code)}">Buka di Aurely</a>
+<a id="open" class="btn main" href="aurely://t/${esc(code)}">Buka di Aurely</a>
 <a class="btn alt" href="/">Belum punya aplikasinya? Unduh</a>
 </div>
 <p class="note">Aplikasi akan membuka Dengar bareng dengan kode ini terisi; kamu tinggal mengetuk Gabung. Tidak ada audio yang dikirim lewat tautan ini. Kode juga bisa diketik manual di Dengar bareng.</p>`,

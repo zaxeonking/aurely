@@ -81,10 +81,10 @@ li span{color:var(--muted);font-size:.82rem}
 ${body}
 </main>
 <script>
-// Chrome Android: intent:// membuka app bila terpasang, bila tidak jatuh ke halaman unduh. Peramban lain memakai musicverse://.
+// Chrome Android: intent:// membuka app bila terpasang, bila tidak jatuh ke halaman unduh. Peramban lain memakai aurely://.
 (function(){var a=document.getElementById('open');if(!a)return;
 if(/Android/i.test(navigator.userAgent)){var fb=encodeURIComponent(location.origin+'/');
-a.href='intent://p/${esc(code || '')}#Intent;scheme=musicverse;package=${APP_ID};S.browser_fallback_url='+fb+';end';}})();
+a.href='intent://p/${esc(code || '')}#Intent;scheme=aurely;package=${APP_ID};S.browser_fallback_url='+fb+';end';}})();
 </script>
 </body>
 </html>`;
@@ -135,7 +135,7 @@ function render(code, data, origin) {
 <p>${count} lagu · dibagikan lewat Aurely</p>
 </section>
 <div class="btns">
-<a id="open" class="btn main" href="musicverse://p/${esc(code)}">Buka di Aurely</a>
+<a id="open" class="btn main" href="aurely://p/${esc(code)}">Buka di Aurely</a>
 <a class="btn alt" href="/">Belum punya aplikasinya? Unduh</a>
 </div>
 <ul>${rows}</ul>${more}

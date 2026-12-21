@@ -64,10 +64,10 @@ a.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 ${body}
 </main>
 <script>
-// Chrome Android: intent:// membuka app bila terpasang, bila tidak jatuh ke halaman unduh. Peramban lain memakai musicverse://.
+// Chrome Android: intent:// membuka app bila terpasang, bila tidak jatuh ke halaman unduh. Peramban lain memakai aurely://.
 (function(){var a=document.getElementById('open');if(!a)return;
 if(/Android/i.test(navigator.userAgent)){var fb=encodeURIComponent(location.origin+'/');
-a.href='intent://f/${esc(code || '')}#Intent;scheme=musicverse;package=${APP_ID};S.browser_fallback_url='+fb+';end';}})();
+a.href='intent://f/${esc(code || '')}#Intent;scheme=aurely;package=${APP_ID};S.browser_fallback_url='+fb+';end';}})();
 </script>
 </body>
 </html>`;
@@ -99,7 +99,7 @@ export default function handler(req, res) {
 <p>Masuk dengan Google di aplikasi untuk menambah teman.</p>
 </section>
 <div class="btns">
-<a id="open" class="btn main" href="musicverse://f/${esc(code)}">Buka di Aurely</a>
+<a id="open" class="btn main" href="aurely://f/${esc(code)}">Buka di Aurely</a>
 <a class="btn alt" href="/">Belum punya aplikasinya? Unduh</a>
 </div>
 <p class="note">Aplikasi akan membuka halaman Teman dengan kode ini terisi; kamu tinggal mengetuk Kirim permintaan. Kode juga bisa diketik manual di sana.</p>`,
