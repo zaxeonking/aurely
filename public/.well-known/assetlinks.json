@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.my.aurely.app",
+      "sha256_cert_fingerprints": [
+        "ISI_SHA256_KEYSTORE_AURELY"
+      ]
+    }
+  }
+]

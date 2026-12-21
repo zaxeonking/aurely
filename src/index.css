@@ -1,0 +1,604 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Inset layar (poni/status bar/gestur). Di Android, MainActivity menimpa nilai ini dari inset native; env() = cadangan web/iOS. */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  /* Aksen kedua MusicVerse (Coral Orange #FF7657) sebagai "r g b". */
+  --mv-coral: 255 118 87;
+}
+@layer base {
+  /* Satu easing untuk seluruh gerakan UI (ease-in-out halus); --ease-hero untuk gerakan besar (cover mini <-> penuh). */
+  :root {
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-hero: cubic-bezier(0.45, 0, 0.15, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Masuknya semua bottom sheet: cadangan cubic-bezier; pegas teredam (utils/spring.ts) bila `linear()` didukung. */
+    --sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --sheet-ms: 340ms;
+    /* Bottom nav kaca: mode gelap menggelapkan latar di belakangnya; mode terang tidak (kalau tidak, jadi abu-abu kusam). */
+    --mv-nav-dim: 0.55;
+    --mv-nav-shadow: 0.45;
+    --mv-nav-shadow-sm: 0.3;
+  }
+  html[data-theme='light'] {
+    --mv-nav-dim: 1.04;
+    --mv-nav-shadow: 0.14;
+    --mv-nav-shadow-sm: 0.08;
+  }
+
+  html {
+    color-scheme: dark; /* diganti tema (theme.ts) menurut mode gelap/terang */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Halaman tidak pernah scroll sendiri; AppShell (fixed inset-0) yang mengunci layout dan
+     hanya <main> yang scroll. Mencegah lebar/tinggi berbeda antar bagian di browser mobile. */
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    margin: 0;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background: rgb(var(--mv-accent, 29 185 84) / 0.35);
+  }
+
+  /* Hormati preferensi "kurangi gerakan": animasi dan transisi praktis dimatikan. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      /* Jeda stagger juga dinolkan: animasi masuk memakai fill `backwards`, jadi tanpa ini item daftar tetap tersembunyi sampai jedanya habis. */
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+    /* Pengecualian: kartu mini player membesar dari disc tetap beranimasi (tanpa ini langsung melompat). Hanya bentuk/pudar, tanpa putaran. */
+    [data-mini-card][data-mini-card] {
+      animation-duration: 460ms !important;
+      animation-delay: 0ms !important;
+    }
+  }
+  /* Sama dengan di atas, tetapi dipicu saklar Pengaturan (kelas html.reduce-motion; ikut menyala bila sistem juga memintanya). */
+  html.reduce-motion *,
+  html.reduce-motion ::before,
+  html.reduce-motion ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.reduce-motion [data-mini-card][data-mini-card] {
+    animation-duration: 460ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+@layer components {
+  /* Cahaya aksen di atas latar (Pengaturan > Tema > Cahaya latar). Latar polos tetap dari bg-bg; ini hanya lapisan gambar di atasnya. */
+  .mv-glow {
+    background-image: radial-gradient(120% 50% at 50% 0%, rgb(var(--mv-accent, 29 185 84) / var(--mv-glow-a, 0.24)), transparent 72%);
+  }
+  html[data-theme='light'] .mv-glow {
+    background-image: radial-gradient(120% 50% at 50% 0%, rgb(var(--mv-accent, 29 185 84) / var(--mv-glow-a, 0.16)), transparent 72%);
+  }
+
+  /* Gaya permukaan (Pengaturan > Tema > Gaya). :where() menjaga spesifisitas rendah supaya hover/aktif bawaan tetap menang;
+     pemutar penuh (.mv-dark-scope) tidak ikut berubah. */
+  html[data-surface='kaca'] :where(.bg-card):not(:where(.mv-dark-scope *)) {
+    background-color: rgb(var(--mv-card) / 0.5);
+    box-shadow: inset 0 1px 0 rgb(var(--mv-veil) / 0.1), inset 0 0 0 1px rgb(var(--mv-veil) / 0.06);
+  }
+  html[data-surface='kaca'] :where(.bg-raised):not(:where(.mv-dark-scope *)) {
+    background-color: rgb(var(--mv-raised) / 0.58);
+    box-shadow: inset 0 1px 0 rgb(var(--mv-veil) / 0.12), inset 0 0 0 1px rgb(var(--mv-veil) / 0.07);
+  }
+  html[data-surface='garis'] :where(.bg-card):not(:where(.mv-dark-scope *)) {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px rgb(var(--mv-veil) / 0.14);
+  }
+  html[data-surface='garis'] :where(.bg-raised):not(:where(.mv-dark-scope *)) {
+    background-color: rgb(var(--mv-veil) / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(var(--mv-veil) / 0.18);
+  }
+
+  /* Area yang selalu gelap apa pun temanya (pemutar penuh: latarnya sampul yang digelapkan). Variabel tema diganti ke nilai gelap. */
+  .mv-dark-scope {
+    --mv-bg: 18 18 18;
+    --mv-card: 24 24 24;
+    --mv-raised: 36 36 36;
+    --mv-raised-hover: 46 46 46;
+    --mv-ink: 255 255 255;
+    --mv-ink-muted: 167 167 167;
+    --mv-ink-faint: 138 138 138;
+    --mv-veil: 255 255 255;
+    --mv-on-accent: 0 0 0;
+    --mv-danger: 255 107 107;
+    --mv-on-danger: 0 0 0;
+    color-scheme: dark;
+  }
+
+  /* Cincin fokus keyboard yang sama di seluruh aplikasi. */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+  }
+  .focus-ring-light {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white;
+  }
+
+  /* Tombol teks: tinggi 44px (target sentuh), satu set state hover/active/disabled. */
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    @apply inline-flex h-11 shrink-0 select-none items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-[background-color,color,transform,opacity] duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 motion-reduce:active:scale-100;
+  }
+  /* Tombol kembali: menempel di atas area gulir dan berupa kaca gelap + blur, jadi tetap terlihat dan terbaca di atas konten yang digulir. */
+  .back-glass {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 30;
+    border-radius: 9999px;
+    border: 1px solid rgb(var(--mv-veil, 255 255 255) / 0.12);
+    /* Tanpa backdrop-filter: tombol ini menempel di atas daftar yang digulir, blur-nya dihitung ulang tiap frame gulir. */
+    background-color: rgb(var(--mv-bg, 18 18 18) / 0.9);
+    box-shadow: 0 4px 18px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(var(--mv-veil, 255 255 255) / 0.08);
+    transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+  }
+  .back-glass:active {
+    transform: scale(0.96);
+    background-color: rgb(var(--mv-bg, 18 18 18) / 0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .back-glass:active {
+      transform: none;
+    }
+  }
+  html.reduce-motion .back-glass:active {
+    transform: none;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-accent-on hover:bg-accent-soft active:bg-accent-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:hover:bg-accent;
+  }
+  .btn-secondary {
+    @apply bg-raised text-ink hover:bg-raised-hover active:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:hover:bg-raised;
+  }
+  .btn-danger {
+    @apply bg-danger text-danger-on hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink;
+  }
+
+  /* Tombol ikon bulat 44px. */
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 select-none items-center justify-center rounded-full text-ink-muted hover:text-ink active:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+    transition: transform 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease), opacity 150ms var(--ease);
+  }
+  .icon-btn:not(:disabled):active {
+    transform: scale(0.9);
+  }
+
+  /* Slider warna (halaman Tema): trek bergradasi diisi lewat style, jempolnya seragam. */
+  .mv-slider {
+    @apply h-4 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+  }
+  .mv-slider::-webkit-slider-thumb {
+    @apply h-6 w-6 appearance-none rounded-full border-2 border-white bg-transparent;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.5);
+  }
+  .mv-slider::-moz-range-thumb {
+    @apply h-6 w-6 rounded-full border-2 border-white bg-transparent;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.5);
+  }
+
+  /* Placeholder loading. Statis bila pengguna meminta gerakan dikurangi. */
+  .skeleton {
+    background-color: rgb(var(--mv-raised, 36 36 36));
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(var(--mv-veil, 255 255 255) / 0.05) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+}
+
+/* Peralihan halus saat tema diganti (dipasang sebentar oleh theme.ts, bukan permanen). */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition-property: background-color, color, border-color, fill, stroke, box-shadow !important;
+  transition-duration: 350ms !important;
+  transition-timing-function: ease !important;
+}
+
+/* ---------- Animasi UI ---------- */
+@layer components {
+  /* Tombol dengan umpan balik tekan: mengecil sedikit saat ditekan, kembali halus saat dilepas. */
+  .press {
+    transition:
+      transform 150ms var(--ease),
+      color 150ms var(--ease),
+      background-color 150ms var(--ease),
+      opacity 150ms var(--ease);
+  }
+  .press:not(:disabled):active {
+    transform: scale(0.9);
+  }
+
+  /* Pemutar penuh: kemunculan elemen (opacity + naik sedikit) dan latar digerakkan oleh progress seretan/pegas
+     lewat JS (services/playerSheet + FullPlayer.renderSheet), bukan keyframe CSS, supaya mengikuti jari dan bisa dibalik. */
+  .fp-item,
+  .fp-bg {
+    will-change: opacity, transform;
+  }
+
+  /* Perpindahan halaman: geser horizontal lembut. --page-dx = +1 (maju, dari kanan) atau -1 (mundur, dari kiri). */
+  .page-enter {
+    animation: page-enter 260ms var(--ease) both;
+  }
+  .page-exit {
+    animation: page-exit 130ms var(--ease) both;
+    pointer-events: none;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--page-dx, 1) * 28px), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes page-exit {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(calc(var(--page-dx, 1) * -20px), 0, 0);
+  }
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --sheet-ease: linear(0, 0.0389, 0.1298, 0.2443, 0.3642, 0.4787, 0.5819, 0.6712, 0.7462, 0.8075, 0.8566, 0.8952, 0.9249, 0.9474, 0.9641, 0.9763, 0.985, 0.9912, 0.9953, 0.998, 0.9997, 1.0008, 1.0013, 1.0015, 1.0015, 1.0014, 1.0013, 1.0011, 1.0009, 1.0007, 1.0006, 1.0005, 1.0003, 1.0003, 1.0002, 1.0001, 1);
+    --sheet-ms: 480ms;
+  }
+}
+@keyframes heart-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  55% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- Animasi muncul / bergerak (umum) ---------- */
+/* Semua animasi masuk memakai fill-mode `backwards` (bukan `both`): setelah selesai tidak menahan `transform`/`opacity`,
+   jadi gestur geser baris dan transisi lain yang memakai properti yang sama tetap bekerja. */
+@layer components {
+  /* Muncul: memudar masuk + naik sedikit. */
+  .mv-in {
+    animation: mv-in 340ms var(--ease) var(--mv-delay, 0ms) backwards;
+  }
+  /* Ganti isi (kategori pencarian, tab artis/album): hanya memudar, tanpa bergerak, supaya tidak ada kilatan atau lompatan tata letak. */
+  .mv-swap {
+    animation: mv-swap 220ms var(--ease) backwards;
+  }
+  /* Artwork: membesar pelan saat ditekan/disorot (hanya transform, aman untuk Android). */
+  .mv-art {
+    transition: transform 420ms var(--ease-spring);
+    will-change: transform;
+  }
+  .group:active .mv-art {
+    transform: scale(1.04);
+    transition-duration: 120ms;
+  }
+  @media (hover: hover) {
+    .group:hover .mv-art {
+      transform: scale(1.03);
+    }
+  }
+  /* Muncul dengan membal kecil (kartu, ikon, penanda). */
+  .mv-pop {
+    animation: mv-pop 380ms var(--ease-spring) var(--mv-delay, 0ms) backwards;
+  }
+  /* Turun dari atas (banner, bilah pilih): tinggi tidak dianimasikan, jadi tidak ada layout ulang tiap frame. */
+  .mv-drop {
+    transform-origin: top center;
+    animation: mv-drop 360ms var(--ease-spring) backwards;
+  }
+  .mv-drop-out {
+    transform-origin: top center;
+    animation: mv-drop-out 200ms var(--ease) forwards;
+    pointer-events: none;
+  }
+  /* Naik dari bawah (toast, aksi melayang). */
+  .mv-rise {
+    animation: mv-rise 320ms var(--ease-spring) backwards;
+  }
+  .mv-rise-out {
+    animation: mv-rise-out 180ms var(--ease) forwards;
+    pointer-events: none;
+  }
+  /* Muncul dari kiri/kanan (kotak centang yang muncul saat mode pilih). */
+  .mv-slide-x {
+    animation: mv-slide-x 300ms var(--ease-spring) backwards;
+  }
+
+  /* Daftar: anak langsung masuk bergantian (maks. 14 pertama; sisanya muncul bersamaan agar daftar panjang tidak lambat). */
+  .mv-list > * {
+    animation: mv-in 360ms var(--ease) backwards;
+  }
+  .mv-list > :nth-child(1) { animation-delay: 0ms; }
+  .mv-list > :nth-child(2) { animation-delay: 35ms; }
+  .mv-list > :nth-child(3) { animation-delay: 70ms; }
+  .mv-list > :nth-child(4) { animation-delay: 105ms; }
+  .mv-list > :nth-child(5) { animation-delay: 140ms; }
+  .mv-list > :nth-child(6) { animation-delay: 175ms; }
+  .mv-list > :nth-child(7) { animation-delay: 210ms; }
+  .mv-list > :nth-child(8) { animation-delay: 245ms; }
+  .mv-list > :nth-child(9) { animation-delay: 280ms; }
+  .mv-list > :nth-child(10) { animation-delay: 315ms; }
+  .mv-list > :nth-child(11) { animation-delay: 350ms; }
+  .mv-list > :nth-child(12) { animation-delay: 385ms; }
+  .mv-list > :nth-child(n + 13) { animation-delay: 420ms; }
+  /* Daftar yang sudah tampil lalu berubah (mis. hasil pencarian saat mengetik): hanya baris BARU yang masuk, cepat dan tanpa jeda
+     bertingkat (baris di urutan ke-40 tidak boleh menunggu 420 ms tak terlihat). Baris lama yang berpindah digeser lewat FLIP di TrackList. */
+  .mv-list-live > * {
+    animation: mv-in 240ms var(--ease) backwards;
+  }
+
+  /* Kartu / baris yang bisa diketuk: mengecil sedikit saat ditekan, kembali membal saat dilepas. */
+  .tap-card {
+    transition:
+      transform 220ms var(--ease-spring),
+      background-color 150ms var(--ease),
+      box-shadow 200ms var(--ease);
+  }
+  .tap-card:active {
+    transform: scale(0.97);
+    transition-duration: 90ms;
+  }
+  /* Versi halus untuk baris selebar layar (menekan sedikit saja, supaya tidak terasa melompat). */
+  .tap-row {
+    transition:
+      transform 220ms var(--ease-spring),
+      background-color 150ms var(--ease);
+  }
+  .tap-row:active {
+    transform: scale(0.985);
+    transition-duration: 90ms;
+  }
+
+  /* ---------- Banner Beranda ---------- */
+  /* Latar statis: dulu mengendap dari 1,14x ke 1x selama 7 dtk di lapisan seukuran slide, yang membuat geser banner patah-patah. */
+  .mv-banner-img {
+    transform: scale(1.08);
+  }
+  /* Penanda, sampul, dan teks naik bergantian saat slide jadi aktif; slide lain menunggu dalam keadaan tersembunyi. */
+  .mv-banner-chip {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0);
+    transition:
+      opacity 420ms var(--ease) 60ms,
+      transform 560ms var(--ease-spring) 60ms;
+  }
+  .mv-banner-cover {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.88) rotate(-4deg);
+    transition:
+      opacity 480ms var(--ease) 120ms,
+      transform 700ms var(--ease-spring) 120ms;
+  }
+  .mv-banner-text > * {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 480ms var(--ease),
+      transform 640ms var(--ease-spring);
+  }
+  .mv-banner-text > :nth-child(1) { transition-delay: 90ms; }
+  .mv-banner-text > :nth-child(2) { transition-delay: 170ms; }
+  .mv-banner-text > :nth-child(3) { transition-delay: 250ms; }
+  .mv-banner-slide[data-active='true'] .mv-banner-chip,
+  .mv-banner-slide[data-active='true'] .mv-banner-cover,
+  .mv-banner-slide[data-active='true'] .mv-banner-text > * {
+    opacity: 1;
+    transform: none;
+  }
+  /* Titik penanda aktif terisi sebagai hitungan mundur ke slide berikutnya. */
+  .mv-dot-fill {
+    animation: mv-dot-fill linear forwards;
+  }
+  /* Bulatan cahaya di kartu ajakan melayang pelan. */
+  .mv-float {
+    animation: mv-float 7s ease-in-out infinite;
+  }
+  /* Lonceng bergoyang sekali saat ada pembaruan. */
+  .mv-ring {
+    transform-origin: 50% 10%;
+    animation: mv-ring 900ms var(--ease) 600ms 2;
+  }
+
+}
+
+@keyframes mv-dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes mv-float {
+  50% {
+    transform: translate3d(0, 12px, 0) scale(1.08);
+  }
+}
+@keyframes mv-ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-12deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes mv-swap {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mv-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+@keyframes mv-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+@keyframes mv-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.96);
+  }
+}
+@keyframes mv-drop-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.97);
+  }
+}
+@keyframes mv-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.94);
+  }
+}
+@keyframes mv-rise-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+}
+@keyframes mv-slide-x {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0) scale(0.6);
+  }
+}
+
+/* Mini player: sampulnya disembunyikan selama pemutar penuh terbuka (sampul "terbang" dari/ke posisi ini). Kotaknya TIDAK ikut
+   hilang mendadak: kotak kosong memudar masuk saat sampul keluar, dan memudar keluar (tertutup sampul yang kembali) saat pemutar
+   penuh ditutup. */
+[data-mini-slot] {
+  transition: opacity 220ms ease-out;
+}
+html[data-fp-open] [data-mini-cover] > :not([data-mini-slot]) {
+  visibility: hidden;
+}
+html[data-fp-open] [data-mini-slot] {
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mini-slot] {
+    transition: none;
+  }
+}
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Mode terang: nyaman di mata ----------
+   Latar tidak lagi hampir putih (lihat theme.ts); sisanya di sini: lapisan gelap dan bayangan yang di mode gelap terlihat wajar
+   tetapi di atas latar terang jadi kotor dan menyilaukan saat sheet muncul. */
+/* Lapisan redup di belakang sheet/panel: hitam pekat 60% di layar terang terasa seperti "kedip" yang menyakitkan mata. */
+html[data-theme='light'] .bg-black\/60:not(.mv-dark-scope *),
+html[data-theme='light'] .bg-black\/50:not(.mv-dark-scope *) {
+  background-color: rgb(22 30 27 / 0.4);
+}
+/* Bayangan hitam pekat (shadow-black/xx) diganti bayangan lembut berwarna sedikit kehijauan-abu. */
+html[data-theme='light'] [class*='shadow-black'] {
+  --tw-shadow-color: rgb(30 40 36 / 0.2);
+}
+/* Mini player: permukaan terang + garis tipis + bayangan lembut (bukan bayangan hitam 50%). */
+html[data-theme='light'] [data-mini-card] {
+  border-color: rgb(0 0 0 / 0.08);
+  box-shadow:
+    0 10px 28px -8px rgb(30 40 36 / 0.22),
+    0 2px 6px rgb(30 40 36 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+html[data-theme='light'] [data-mini-glow] {
+  filter: blur(20px) saturate(0.8);
+  mix-blend-mode: multiply;
+}
+/* Disc (mini player gelembung). */
+html[data-theme='light'] button[aria-label^='Perbesar pemutar'] {
+  box-shadow:
+    0 8px 20px -6px rgb(30 40 36 / 0.3),
+    0 1px 4px rgb(30 40 36 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+/* Kartu dan baris di halaman: garis tipis supaya permukaan terang terbaca terhadap latar tanpa harus gelap. */
+html[data-theme='light'] .bg-card,
+html[data-theme='light'] .bg-raised {
+  outline: 1px solid rgb(0 0 0 / 0.05);
+  outline-offset: -1px;
+}
+
+
+/* Bulatan cahaya dekoratif: gradasi radial (murah), bukan filter: blur(). Boleh bergerak (transform) tanpa menghitung ulang blur tiap frame. */
+.mv-orb-accent {
+  background: radial-gradient(closest-side, rgb(var(--mv-accent, 29 185 84) / 0.32), transparent);
+}
+.mv-orb-coral {
+  background: radial-gradient(closest-side, rgb(var(--mv-coral, 255 118 87) / 0.28), transparent);
+}
