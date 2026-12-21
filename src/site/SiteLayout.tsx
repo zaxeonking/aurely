@@ -92,9 +92,7 @@ export default function SiteLayout() {
             </div>
             <Link to="/account" className={`hidden rounded-full px-3 py-2 text-site-slate transition-colors hover:text-site-ink sm:inline-flex ${FOCUS}`}>Akun</Link>
             {DISTRIBUTION_PAUSED ? (
-              <a href={anchor('upgrade')} className={`ml-1 inline-flex h-10 items-center rounded-full bg-accent px-4 font-bold text-accent-on transition-transform active:scale-[0.97] ${FOCUS}`}>
-                Kabar upgrade
-              </a>
+              null
             ) : (
               <DownloadButton label="Unduh APK" className="!ml-1 !h-10 !px-4 !text-[0.95rem]" />
             )}

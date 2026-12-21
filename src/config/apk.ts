@@ -16,10 +16,5 @@ export const APK_RELEASE_URL: string = `https://github.com/${GITHUB_REPO}/releas
 export const APK_DOWNLOAD_URL: string = `https://github.com/${GITHUB_REPO}/releases/latest/download/aurely.apk`
 export const REPO_URL: string = `https://github.com/${GITHUB_REPO}`
 
-/**
- * Jeda distribusi sementara. Bawaan sekarang FALSE: aplikasi native (6.0) sudah dirilis, jadi situs menampilkan tombol unduh
- * dan pengumuman "sekarang 100% native". Isi VITE_DISTRIBUTION_PAUSED=true saat build untuk menjeda lagi: situs menyembunyikan
- * tombol/tautan unduh dan tidak ada pengumuman. Berkas APK dan halaman rilis GitHub
- * tidak diubah atau dihapus. Ini hanya mengatur tampilan situs; halaman rilis GitHub tetap publik.
- */
-export const DISTRIBUTION_PAUSED: boolean = (import.meta.env.VITE_DISTRIBUTION_PAUSED ?? 'false').trim().toLowerCase() === 'true'
+/** Unduhan ditutup selama tahap pengembangan. Buka lagi dengan env VITE_DISTRIBUTION_PAUSED=false, lalu redeploy. */
+export const DISTRIBUTION_PAUSED: boolean = (import.meta.env.VITE_DISTRIBUTION_PAUSED ?? 'true').trim().toLowerCase() === 'true'

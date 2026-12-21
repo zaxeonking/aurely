@@ -37,7 +37,9 @@ const SCENARIOS: Readonly<Record<string, { title: string; text: string }>> = {
 const EQ_BANDS = [40, 55, 70, 60, 45, 52, 66, 78, 62, 48]
 
 const PLATFORMS: ReadonlyArray<{ name: string; status: 'Tersedia' | 'Dibangun ulang' | 'Menyusul'; note: string }> = [
-  { name: 'Android', status: 'Tersedia', note: `Unduh APK versi terbaru langsung dari situs ini.` },
+  DISTRIBUTION_PAUSED
+    ? { name: 'Android', status: 'Menyusul', note: 'Masih tahap pengembangan.' }
+    : { name: 'Android', status: 'Tersedia', note: 'Unduh APK versi terbaru langsung dari situs ini.' },
   { name: 'Windows', status: 'Menyusul', note: 'Belum ada tanggal rilis.' },
   { name: 'iOS', status: 'Menyusul', note: 'Belum ada tanggal rilis.' },
 ]
@@ -155,6 +157,7 @@ export default function LandingPage() {
           <p className="mt-6 max-w-[34rem] text-xl leading-[1.55] text-site-slate">
             Aurely adalah pemutar musik untuk Android. Tanpa akun, tanpa iklan, dan musiknya tetap jalan saat layar mati.
           </p>
+          {DISTRIBUTION_PAUSED && <p className="mt-8 font-display font-bold">Masih tahap pengembangan. Unduhan belum dibuka.</p>}
           {!DISTRIBUTION_PAUSED && (
             <>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -255,14 +258,14 @@ export default function LandingPage() {
         <div className={`${WRAP} grid gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:py-24`}>
           <Reveal>
             <h2 id="judul-unduh" className={H2}>
-              {DISTRIBUTION_PAUSED ? 'Unduhan sedang dijeda.' : 'Unduh Aurely untuk Android.'}
+              {DISTRIBUTION_PAUSED ? 'Masih tahap pengembangan.' : 'Unduh Aurely untuk Android.'}
             </h2>
             <dl className="mt-8 divide-y divide-site-line border-y border-site-line">
               <div className="flex items-center justify-between gap-4 py-3.5">
                 <dt className="text-site-slate">Status unduhan</dt>
                 <dd className="flex items-center gap-2 font-display font-bold">
                   <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${DISTRIBUTION_PAUSED ? 'bg-coral' : 'bg-site-green'}`} />
-                  {DISTRIBUTION_PAUSED ? 'Dijeda sementara' : 'Tersedia, unduh langsung'}
+                  {DISTRIBUTION_PAUSED ? 'Belum dibuka' : 'Tersedia, unduh langsung'}
                 </dd>
               </div>
               {specs.map(([k, v]) => (
@@ -274,9 +277,7 @@ export default function LandingPage() {
             </dl>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               {DISTRIBUTION_PAUSED ? (
-                <a href="#upgrade" className={`inline-flex h-12 items-center rounded-full bg-accent px-6 font-display font-bold text-accent-on transition-transform active:scale-[0.97] ${FOCUS}`}>
-                  Lihat kabar upgrade
-                </a>
+                null
               ) : (
                 <>
                   <DownloadButton />
@@ -291,7 +292,7 @@ export default function LandingPage() {
 
           <Reveal delay={80}>
             {DISTRIBUTION_PAUSED ? (
-              <p className="max-w-md text-lg leading-[1.6] text-site-slate">Aplikasi yang sudah terpasang tetap bisa dipakai. Petunjuk pemasangan akan muncul di sini saat unduhan dibuka lagi.</p>
+              <p className="max-w-md text-lg leading-[1.6] text-site-slate">Petunjuk pemasangan akan muncul di sini saat unduhan dibuka lagi.</p>
             ) : (
               <>
                 <h3 className="font-display text-2xl font-extrabold tracking-[-0.02em]">Cara pasang</h3>
