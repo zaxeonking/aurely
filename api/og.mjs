@@ -166,7 +166,7 @@ export default async function handler(request) {
   let summary = FALLBACK;
   let found = false;
   if (code) {
-    const shared = await loadShared(code, process.env, request.headers.get('x-forwarded-for'));
+    const shared = await loadShared(code, process.env);
     if (shared.status === 'ok') {
       summary = summarize(shared);
       found = true;
@@ -187,7 +187,7 @@ export default async function handler(request) {
     width: OUT_W,
     height: OUT_H,
     headers: {
-      // Poster gagal (tautan mati/Supabase sibuk) jangan di-cache lama supaya cepat pulih.
+      // Poster gagal (tautan mati/server sibuk) jangan di-cache lama supaya cepat pulih.
       'cache-control': found ? 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400' : 'public, max-age=60, s-maxage=60',
     },
   });

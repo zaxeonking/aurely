@@ -33,13 +33,12 @@ assert.deepEqual(padFan(['a', 'b']), ['a', 'b', 'a']);
 assert.deepEqual(padFan([]), []);
 assert.deepEqual(uniqueCovers([{ cover: 'https://i.ytimg.com/vi_webp/ID/hqdefault.webp' }, { cover: null }], 12), ['https://i.ytimg.com/vi/ID/hqdefault.jpg']);
 
-// Supabase + Firestore tiruan
+// Server Aurely + Firestore tiruan
 globalThis.fetch = async (u, init = {}) => {
   u = String(u);
-  if (u.includes('/rpc/get_shared_playlist')) {
-    assert.equal(init.headers.apikey, 'sb_publishable_x');
-    assert.equal(init.headers['x-forwarded-for'], '1.2.3.4');
-    const { p_code } = JSON.parse(init.body);
+  if (u.includes('/v1/together/share/get')) {
+    assert(u.startsWith('https://api.example.test/'));
+    const p_code = new URL(u).searchParams.get('code');
     if (p_code === 'a2345678ac') {
       return new Response(JSON.stringify({ ok: true, title: '<b>"x"</b>', tracks: [{ t: 'Satu', a: 'A', c: 'https://c/1' }, { t: 'Dua' }] }));
     }
@@ -55,21 +54,19 @@ globalThis.fetch = async (u, init = {}) => {
   }
   throw new Error('tak terduga ' + u);
 };
-const env = { SUPABASE_SHARE_URL: 'https://p.supabase.co/', SUPABASE_SHARE_KEY: 'sb_publishable_x', FIREBASE_API_KEY: 'AIza_test' };
+const env = { SHARE_API_URL: 'https://api.example.test/', FIREBASE_API_KEY: 'AIza_test' };
 let r = await loadShared('a2345678ac', env, '1.2.3.4, 10.0.0.1');
 assert(r.status === 'ok' && r.tracks.length === 2);
 assert.equal((await loadShared('a2345678ad', env, '1.2.3.4')).status, 'not_found');
 assert.equal((await loadShared('a2345678ae', env, '1.2.3.4')).status, 'busy');
-assert.equal((await loadShared('a2345678ac', {}, null)).status, 'unconfigured');
-assert.equal((await loadShared('a2345678ac', { ...env, SUPABASE_SHARE_KEY: 'sb_secret_x' }, null)).status, 'unconfigured');
+assert.equal((await loadShared('a2345678ac', { SHARE_API_URL: 'http://tidak-aman' }, null)).status, 'unconfigured');
 r = await loadShared('uabcdefghj', env, null);
 assert(r.status === 'ok' && r.title === 'Akun' && r.tracks.length === 2);
 assert.equal((await loadShared('uabcdefghk', env, null)).status, 'not_found');
 assert.equal((await loadShared('uabcdefghj', {}, null)).status, 'unconfigured');
 
 // Halaman /p/<kode>: og:image menunjuk ke /api/og di domain yang sama, teks pengguna di-escape.
-process.env.SUPABASE_SHARE_URL = env.SUPABASE_SHARE_URL;
-process.env.SUPABASE_SHARE_KEY = env.SUPABASE_SHARE_KEY;
+process.env.SHARE_API_URL = env.SHARE_API_URL;
 const { default: handler } = await import('../api/p.mjs');
 async function call(query, headers = {}) {
   const res = { code: 0, h: {}, body: '' };

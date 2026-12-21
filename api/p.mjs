@@ -1,5 +1,5 @@
 // Halaman tautan bagikan: https://<domain>/p/<kode>  (vercel.json: /p/:code -> /api/p?code=:code).
-// Data dibaca lewat ./_share.mjs: kode a... dari RPC publik Supabase `get_shared_playlist` (docs/supabase/anon-share-schema.sql),
+// Data dibaca lewat ./_share.mjs: kode a... dari server Aurely (`GET api.aurely.my.id/v1/together/share/get`),
 // kode u... dari Firestore `sharedPlaylists/<kode>` (../firestore.rules: `get` publik, `list` ditolak).
 // HTML kecil: judul, jumlah lagu, beberapa lagu, tombol "Buka di Aurely", cadangan unduh, plus tag Open Graph yang
 // menunjuk ke poster /api/og?code=<kode> (api/og.mjs) supaya tautan yang ditempel di WhatsApp/Telegram/Discord tampil sebagai poster.

@@ -2,8 +2,7 @@
 // Awalan "_" supaya Vercel tidak menjadikannya fungsi sendiri. Murni fetch + string, jalan di Node maupun edge.
 //
 // Env Vercel (server saja, JANGAN diawali VITE_):
-//   SUPABASE_SHARE_URL  = https://<proyek>.supabase.co    tautan tanpa akun (awalan "a"), RPC publik get_shared_playlist
-//   SUPABASE_SHARE_KEY  = sb_publishable_...              kunci PUBLIK (JANGAN sb_secret_ / service_role)
+//   SHARE_API_URL       = https://api.aurely.my.id        tautan tanpa akun (awalan "a"), server Aurely; bawaan alamat ini
 //   FIREBASE_API_KEY    = AIza...                         tautan akun (awalan "u"), dokumen Firestore sharedPlaylists/<kode>
 //   FIREBASE_PROJECT_ID = aurely-id                  bawaan aurely-id
 
@@ -20,39 +19,25 @@ export function normalizeCode(raw) {
   return isValidCode(s) ? s : '';
 }
 
-/** IP pengunjung pertama dari x-forwarded-for (batas laju Supabase dihitung per IP). */
-function firstIp(forwardedFor) {
-  const ip = String(forwardedFor || '').split(',')[0].trim();
-  return ip || '';
-}
-
 /**
  * Ambil playlist bagikan.
  * Hasil: { status: 'ok', title, tracks } | { status: 'not_found' | 'busy' | 'unconfigured' | 'error' }.
  * tracks = [{ title, artist, cover }] (cover hanya https://, selain itu null).
  */
-export async function loadShared(code, env, forwardedFor) {
+export async function loadShared(code, env) {
   if (!isValidCode(code)) return { status: 'not_found' };
   try {
-    return code[0] === 'u' ? await fromFirestore(code, env) : await fromSupabase(code, env, forwardedFor);
+    return code[0] === 'u' ? await fromFirestore(code, env) : await fromAurely(code, env);
   } catch {
     return { status: 'error' };
   }
 }
 
-async function fromSupabase(code, env, forwardedFor) {
-  const base = String(env.SUPABASE_SHARE_URL || '').trim().replace(/\/+$/, '');
-  const key = String(env.SUPABASE_SHARE_KEY || '').trim();
-  if (!base.startsWith('https://') || !key) return { status: 'unconfigured' };
-  if (key.startsWith('sb_secret_')) return { status: 'unconfigured' }; // jangan pernah pakai kunci rahasia di sini
-  const headers = { apikey: key, 'content-type': 'application/json', accept: 'application/json' };
-  const ip = firstIp(forwardedFor);
-  // Teruskan IP pengunjung supaya semua kunjungan tidak dihitung dari satu IP Vercel (jatah get 600/jam per IP).
-  if (ip) headers['x-forwarded-for'] = ip;
-  const r = await fetch(`${base}/rest/v1/rpc/get_shared_playlist`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({ p_code: code }),
+async function fromAurely(code, env) {
+  const base = String(env.SHARE_API_URL || 'https://api.aurely.my.id').trim().replace(/\/+$/, '');
+  if (!base.startsWith('https://')) return { status: 'unconfigured' };
+  const r = await fetch(`${base}/v1/together/share/get?code=${encodeURIComponent(code)}`, {
+    headers: { accept: 'application/json' },
     signal: AbortSignal.timeout(8000),
   });
   const j = await r.json().catch(() => null);
@@ -60,7 +45,7 @@ async function fromSupabase(code, env, forwardedFor) {
     const tracks = parseTracks(j.tracks);
     return tracks ? { status: 'ok', title: j.title.trim(), tracks } : { status: 'error' };
   }
-  if (j && j.error === 'not_found') return { status: 'not_found' };
+  if (j && (j.error === 'not_found' || j.error === 'invalid_code')) return { status: 'not_found' };
   if (j && j.error === 'rate_limited') return { status: 'busy' };
   return { status: 'error' };
 }
