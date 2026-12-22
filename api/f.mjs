@@ -1,10 +1,10 @@
 // Halaman tautan teman: https://<domain>/f/<kode>  (vercel.json: /f/:code -> /api/f?code=:code).
 // TANPA basis data: halaman hanya menampilkan kode dan tombol "Buka di Aurely". Nama/foto pemilik kode TIDAK dibaca di sini.
-// Tautan hanya membuka halaman Teman di app; permintaan tetap dikirim lewat ketukan pengguna. Kode = 8 karakter.
+// Tautan hanya membuka halaman Teman di app; permintaan tetap dikirim lewat ketukan pengguna. Kode = ID 12 karakter.
 import { SITE, esc } from './_share.mjs';
 
 const APP_ID = 'id.my.aurely.app';
-const ROOM_RE = /^[2-9a-hjkmnp-z]{8}$/;
+const ROOM_RE = /^[0-9a-f]{12}$/;
 
 function normalize(raw) {
   const v = Array.isArray(raw) ? raw[0] : raw;
@@ -46,7 +46,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
 main{width:100%;max-width:420px}
 .hero{border-radius:24px;background:linear-gradient(180deg,var(--accent),var(--deep));padding:30px 18px 24px;text-align:center;color:var(--on)}
 .hero h1{font-size:1.15rem;line-height:1.25;margin:0 0 14px}
-.code{display:inline-block;font:700 2.1rem/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;background:rgba(255,255,255,.22);border-radius:16px;padding:12px 18px}
+.code{display:inline-block;font:700 1.5rem/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;background:rgba(255,255,255,.22);border-radius:16px;padding:12px 18px}
 .hero p{margin:14px 0 0;font-size:.85rem;opacity:.85}
 .btns{display:grid;gap:10px;margin:16px 0 6px}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:600;text-decoration:none}
@@ -87,7 +87,7 @@ export default function handler(req, res) {
       body: '<div class="msg"><h1>Tautan tidak valid</h1><p>Alamat ini bukan tautan pertemanan Aurely yang sah.</p><div class="btns"><a class="btn main" href="/">Unduh Aurely</a></div></div>',
     });
   } else {
-    const shown = `${code.slice(0, 4)} ${code.slice(4)}`.toUpperCase();
+    const shown = code;
     html = page({
       title: 'Tambah teman di Aurely',
       desc: `Kamu diajak berteman di Aurely. Kode teman: ${shown}.`,
@@ -102,7 +102,7 @@ export default function handler(req, res) {
 <a id="open" class="btn main" href="aurely://f/${esc(code)}">Buka di Aurely</a>
 <a class="btn alt" href="/">Belum punya aplikasinya? Unduh</a>
 </div>
-<p class="note">Aplikasi akan membuka halaman Teman dengan kode ini terisi; kamu tinggal mengetuk Kirim permintaan. Kode juga bisa diketik manual di sana.</p>`,
+<p class="note">Aplikasi akan menampilkan orangnya; kamu tinggal mengetuk Tambah teman. ID ini juga bisa diketik di Cari teman.</p>`,
     });
   }
   res.status(status);
