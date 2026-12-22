@@ -6,7 +6,7 @@ type Api = (user: User, path: string, body?: unknown) => Promise<{ ok: boolean; 
 
 const box = 'w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white outline-none focus:border-white/50'
 
-export default function Inbox({ user, api }: { user: User; api: Api }) {
+export default function Inbox({ user, api, onChat }: { user: User; api: Api; onChat: (uid: string) => void }) {
   const [items, setItems] = useState<Item[] | null>(null)
   const [drafts, setDrafts] = useState<Record<string, string>>({})
   const [note, setNote] = useState('')
@@ -65,6 +65,7 @@ export default function Inbox({ user, api }: { user: User; api: Api }) {
             {i.uid ? (
               <button className="rounded-full bg-white px-5 py-2 font-semibold text-black disabled:opacity-40" disabled={busy || !drafts[i.id]?.trim()} onClick={() => act('reply', i.id)}>Balas</button>
             ) : <span />}
+            {i.uid && <button className="text-sm underline" onClick={() => onChat(i.uid!)}>Chat</button>}
             <button className="text-sm underline disabled:opacity-40" disabled={busy} onClick={() => act('delete', i.id)}>Hapus</button>
           </div>
         </article>
