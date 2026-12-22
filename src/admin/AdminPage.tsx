@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type Auth, type User } from 'firebase/auth'
 import { useEffect, useState } from 'react'
+import Inbox from './Inbox'
 
 const API = import.meta.env.VITE_API_URL || 'https://api.aurely.my.id'
 const KEY: string = import.meta.env.VITE_FIREBASE_API_KEY || ''
@@ -24,6 +25,7 @@ async function api(user: User, path: string, body?: unknown) {
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null)
   const [allowed, setAllowed] = useState(false)
+  const [tab, setTab] = useState<'push' | 'inbox'>('push')
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [type, setType] = useState(TYPES[0])
@@ -79,6 +81,17 @@ export default function AdminPage() {
           </button>
         )}
         {allowed && (
+          <div className="flex gap-2">
+            {([['push', 'Kirim notifikasi'], ['inbox', 'Masukan']] as const).map(([id, label]) => (
+              <button key={id} aria-pressed={tab === id} onClick={() => { setTab(id); setNote('') }}
+                className={`rounded-full px-4 py-2 text-sm font-semibold ${tab === id ? 'bg-white text-black' : 'bg-white/10'}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+        {allowed && user && tab === 'inbox' && <Inbox user={user} api={api} />}
+        {allowed && tab === 'push' && (
           <>
             <select className={box} value={type} onChange={(e) => setType(e.target.value)}>
               {TYPES.map((t) => <option key={t} value={t} className="text-black">{t}</option>)}
