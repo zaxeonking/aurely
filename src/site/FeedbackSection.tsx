@@ -1,14 +1,14 @@
-import { ExternalLink, Mail, Star } from 'lucide-react'
+import { Send, Star } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { REPO_URL } from '../config/apk'
-import { CONTACT_EMAIL } from '../config/site'
+
+const API = import.meta.env.VITE_API_URL || 'https://api.aurely.my.id'
 
 type Kind = 'saran' | 'ulasan' | 'bug'
 
-const KINDS: ReadonlyArray<{ id: Kind; label: string; label_gh: string }> = [
-  { id: 'saran', label: 'Saran', label_gh: 'enhancement' },
-  { id: 'ulasan', label: 'Ulasan', label_gh: 'review' },
-  { id: 'bug', label: 'Laporan bug', label_gh: 'bug' },
+const KINDS: ReadonlyArray<{ id: Kind; label: string }> = [
+  { id: 'saran', label: 'Saran' },
+  { id: 'ulasan', label: 'Ulasan' },
+  { id: 'bug', label: 'Laporan bug' },
 ]
 
 const MAX_MESSAGE = 1000
@@ -16,15 +16,11 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
 
 function compose(kind: Kind, rating: number, message: string, name: string, device: string) {
   const label = KINDS.find((k) => k.id === kind)?.label ?? 'Masukan'
-  const summary = message.trim().replace(/\s+/g, ' ').slice(0, 60)
-  const title = `[${label}] ${summary}${message.trim().length > 60 ? '…' : ''}`
-  const lines = [message.trim()]
-  const meta: string[] = []
-  if (kind === 'ulasan' && rating > 0) meta.push(`Nilai: ${rating}/5`)
-  if (device.trim()) meta.push(`Versi/perangkat: ${device.trim()}`)
-  if (name.trim()) meta.push(`Dari: ${name.trim()}`)
-  if (meta.length) lines.push('', '---', ...meta)
-  return { title, body: lines.join('\n') }
+  const lines = [`[${label}] ${message.trim()}`]
+  if (kind === 'ulasan' && rating > 0) lines.push(`Nilai: ${rating}/5`)
+  if (device.trim()) lines.push(`Versi/perangkat: ${device.trim()}`)
+  if (name.trim()) lines.push(`Dari: ${name.trim()}`)
+  return lines.join('\n')
 }
 
 export default function FeedbackSection() {
@@ -34,10 +30,13 @@ export default function FeedbackSection() {
   const [name, setName] = useState('')
   const [device, setDevice] = useState('')
   const [error, setError] = useState('')
-  const [opened, setOpened] = useState(false)
+  const [contact, setContact] = useState('')
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(false)
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault()
+    setSent(false)
     if (message.trim().length < 5) {
       setError('Tulis pesanmu dulu, minimal beberapa kata.')
       return
@@ -47,13 +46,24 @@ export default function FeedbackSection() {
       return
     }
     setError('')
-    const { title, body } = compose(kind, rating, message, name, device)
-    const url = CONTACT_EMAIL
-      ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Aurely ${title}`)}&body=${encodeURIComponent(body)}`
-      : `${REPO_URL}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(KINDS.find((k) => k.id === kind)?.label_gh ?? '')}`
-    if (CONTACT_EMAIL) window.location.href = url
-    else window.open(url, '_blank', 'noopener,noreferrer')
-    setOpened(true)
+    setSending(true)
+    try {
+      const res = await fetch(`${API}/v1/together/feedback`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ source: 'web', message: compose(kind, rating, message, name, device), contact }),
+      })
+      if (res.ok) {
+        setSent(true)
+        setMessage('')
+        setRating(0)
+      } else {
+        setError(res.status === 429 ? 'Terlalu banyak kiriman. Coba lagi satu jam lagi.' : 'Pesan belum terkirim. Coba lagi nanti.')
+      }
+    } catch {
+      setError('Pesan belum terkirim. Periksa koneksimu, lalu coba lagi.')
+    }
+    setSending(false)
   }
 
   const field = 'mt-1 w-full rounded-lg border border-site-line bg-site-fog px-3 py-2.5 text-base text-site-ink placeholder:text-site-slate/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-green'
@@ -65,20 +75,8 @@ export default function FeedbackSection() {
           Saran dan ulasan
         </h2>
         <p className="mt-4 max-w-[28rem] text-[1.0625rem] leading-[1.65] text-site-slate">
-          Ada fitur yang kamu mau, atau sesuatu yang belum pas? Tulis di sini. Pesanmu dikirim lewat {CONTACT_EMAIL ? 'email' : 'GitHub Issues'}, jadi kamu bisa
-          memeriksanya dulu sebelum menekan kirim.
+          Ada fitur yang kamu mau, atau sesuatu yang belum pas? Tulis di sini. Pesanmu langsung dikirim ke pengelola Aurely.
         </p>
-        {!CONTACT_EMAIL && (
-          <a
-            href={`${REPO_URL}/issues`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`mt-4 inline-flex items-center gap-1.5 rounded-md py-1 font-display text-base font-semibold underline decoration-site-line decoration-2 underline-offset-[6px] hover:decoration-site-ink ${focusRing}`}
-          >
-            Lihat masukan dari pengguna lain
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-        )}
       </div>
 
       <form onSubmit={submit} noValidate className="space-y-5 rounded-lg bg-site-paper p-5 sm:p-6">
@@ -155,6 +153,13 @@ export default function FeedbackSection() {
           </div>
         </div>
 
+        <div>
+          <label htmlFor="fb-kontak" className="font-display text-sm font-bold">
+            Email atau kontak <span className="font-normal text-site-slate">(isi kalau mau dibalas)</span>
+          </label>
+          <input id="fb-kontak" value={contact} onChange={(e) => setContact(e.target.value.slice(0, 120))} autoComplete="email" className={field} />
+        </div>
+
         {error && (
           <p role="alert" className="text-sm font-semibold text-danger">
             {error}
@@ -164,16 +169,15 @@ export default function FeedbackSection() {
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            className={`inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-display text-base font-bold text-accent-on transition-[transform,background-color] hover:bg-accent-soft active:scale-[0.97] ${focusRing}`}
+            disabled={sending}
+            className={`inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-display text-base font-bold text-accent-on transition-[transform,background-color] hover:bg-accent-soft active:scale-[0.97] disabled:opacity-50 ${focusRing}`}
           >
-            {CONTACT_EMAIL ? <Mail className="h-5 w-5" aria-hidden="true" /> : <ExternalLink className="h-5 w-5" aria-hidden="true" />}
-            {CONTACT_EMAIL ? 'Buka email' : 'Lanjut ke GitHub'}
+            <Send className="h-5 w-5" aria-hidden="true" />
+            {sending ? 'Mengirim…' : 'Kirim pesan'}
           </button>
-          {opened && (
+          {sent && (
             <p role="status" className="max-w-[22rem] text-sm text-site-slate">
-              {CONTACT_EMAIL
-                ? 'Aplikasi emailmu terbuka dengan pesan yang sudah terisi. Tekan kirim di sana.'
-                : 'Halaman GitHub terbuka dengan pesan yang sudah terisi. Tekan "Submit new issue" di sana (perlu akun GitHub; isinya tampil publik).'}
+              Pesan terkirim. Terima kasih.
             </p>
           )}
         </div>

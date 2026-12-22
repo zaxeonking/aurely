@@ -103,7 +103,7 @@ export const PRIVACY: LegalDoc = {
       id: 'situs',
       title: '7. Situs web',
       body: [
-        'Situs web Aurely hanya halaman informasi dan tautan unduhan. Situs tidak memakai akun, cookie pelacak, atau analitik. Penyedia hosting dan CDN dapat mencatat log akses standar (misalnya alamat IP dan jenis peramban) untuk keamanan dan operasional. Tombol unduh membawamu ke GitHub, yang punya kebijakan privasinya sendiri. Halaman tautan bagikan mengambil data playlist dari server kami atau Firestore untuk menampilkannya. Formulir saran dan ulasan tidak mengirim apa pun ke server kami: isinya hanya dipindahkan ke email atau halaman GitHub Issues yang kamu buka, dan baru terkirim setelah kamu menekan kirim di sana. Masukan lewat GitHub Issues tampil publik dan tunduk pada kebijakan GitHub.',
+        'Situs web Aurely hanya halaman informasi dan tautan unduhan. Situs tidak memakai akun, cookie pelacak, atau analitik. Penyedia hosting dan CDN dapat mencatat log akses standar (misalnya alamat IP dan jenis peramban) untuk keamanan dan operasional. Tombol unduh membawamu ke GitHub, yang punya kebijakan privasinya sendiri. Halaman tautan bagikan mengambil data playlist dari server kami atau Firestore untuk menampilkannya. Formulir saran dan ulasan mengirim isinya ke server kami: pesan, nilai bintang, nama, versi atau perangkat, dan kontak yang kamu isi. Alamat IP dipakai untuk membatasi jumlah kiriman. Masukan hanya bisa dibaca pengelola dan disimpan sampai dihapus.',
       ],
     },
     {
