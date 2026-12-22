@@ -8,7 +8,7 @@
   --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
-  /* Aksen kedua MusicVerse (Coral Orange #FF7657) sebagai "r g b". */
+  /* Aksen kedua Aurely (Coral Orange #FF7657) sebagai "r g b". */
   --mv-coral: 255 118 87;
 }
 @layer base {

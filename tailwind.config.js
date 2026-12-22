@@ -28,7 +28,7 @@ export default {
           // Dinaikkan dari #6a6a6a (±3.3:1) agar teks sekunder lolos kontras AA (≥4.5:1) di atas bg/card.
           faint: 'rgb(var(--mv-ink-faint, 138 138 138) / <alpha-value>)',
         },
-        // Aksen kedua MusicVerse (Coral Orange): titik hidup, penanda aktif, tombol putar.
+        // Aksen kedua Aurely (Coral Orange): titik hidup, penanda aktif, tombol putar.
         coral: {
           DEFAULT: 'rgb(var(--mv-coral, 255 118 87) / <alpha-value>)',
         },
@@ -38,7 +38,7 @@ export default {
         },
         // Lapisan transparan di atas permukaan (hover, tekan, garis tipis): putih di mode gelap, hitam di mode terang.
         veil: 'rgb(var(--mv-veil, 255 255 255) / <alpha-value>)',
-        // Halaman web (landing, privasi, ketentuan). Tema gelap: arang netral dengan permukaan bertingkat, aksen hijau MusicVerse.
+        // Halaman web (landing, privasi, ketentuan). Tema gelap: arang netral dengan permukaan bertingkat, aksen hijau Aurely.
         site: {
           fog: '#111111',
           paper: '#181818',

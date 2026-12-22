@@ -25,15 +25,15 @@ export const PRIVACY: LegalDoc = {
   title: 'Kebijakan Privasi',
   updated: LEGAL_UPDATED,
   intro:
-    'Aurely adalah aplikasi pemutar musik untuk Android. Halaman ini menjelaskan data apa yang diproses, ke mana data itu pergi, dan apa yang bisa kamu atur. Singkatnya: tidak ada akun, tidak ada iklan, tidak ada pelacak, dan data pemakaianmu tidak dikirim ke server milik kami.',
+    'Aurely adalah aplikasi pemutar musik untuk Android. Halaman ini menjelaskan data apa yang diproses, ke mana data itu pergi, dan apa yang bisa kamu atur. Singkatnya: akun bersifat opsional, tidak ada iklan, tidak ada pelacak, dan playlist serta riwayat putarmu hanya keluar dari perangkat jika kamu masuk lalu memakai sinkron atau cadangan cloud, atau jika kamu memakai fitur berbagi.',
   sections: [
     {
       id: 'ringkasan',
       title: '1. Ringkasan',
       body: [
         [
-          'Tidak ada pendaftaran atau login. Kami tidak meminta nama, email, atau nomor telepon untuk memakai aplikasi.',
-          'Playlist, riwayat putar, pengaturan, dan lagu yang diunduh tersimpan di perangkatmu, bukan di server kami.',
+          'Aplikasi bisa dipakai tanpa daftar atau login. Akun Aurely (masuk dengan Google) hanya opsional.',
+          'Playlist, riwayat putar, pengaturan, dan lagu yang diunduh tersimpan di perangkatmu. Yang disalin ke server hanya yang disebut di bagian 4, saat kamu memakai akun atau fitur berbagi.',
           'Tidak ada iklan, SDK analitik, atau pelaporan error otomatis di dalam aplikasi.',
           'Agar bisa mencari dan memutar lagu, aplikasi berhubungan langsung dengan layanan pihak ketiga (misalnya YouTube dan Spotify). Layanan itu bisa melihat alamat IP dan permintaan yang kamu kirim. Rinciannya ada di bagian 4.',
         ],
@@ -56,7 +56,7 @@ export const PRIVACY: LegalDoc = {
           'Pengaturan (equalizer, pemutaran, unduhan, mode mini player, dan sejenisnya).',
           'Berkas lagu dan sampul yang kamu unduh, beserta indeks unduhan dan lirik yang disimpan untuk dipakai offline.',
         ],
-        'Semuanya berada di penyimpanan aplikasi (folder Android/data milik Aurely). Jika kamu menyalakan opsi salin ke folder Musik di pengaturan unduhan, salinan lagu juga ditaruh di folder Musik perangkat. Data ini tidak kami terima. Data hilang jika kamu menghapus data aplikasi atau mencopot aplikasi, kecuali berkas cadangan yang kamu simpan sendiri lewat menu Cadangan atau salinan di folder Musik.',
+        'Semuanya berada di penyimpanan aplikasi (folder Android/data milik Aurely). Jika kamu menyalakan opsi salin ke folder Musik di pengaturan unduhan, salinan lagu juga ditaruh di folder Musik perangkat. Berkas lagu yang diunduh tidak pernah dikirim ke kami. Data hilang jika kamu menghapus data aplikasi atau mencopot aplikasi, kecuali berkas cadangan yang kamu simpan sendiri lewat menu Cadangan atau salinan di folder Musik.',
       ],
     },
     {
@@ -73,6 +73,10 @@ export const PRIVACY: LegalDoc = {
           'Sumber audio cadangan pihak ketiga (app.kyzznekoo.my.id): tautan lagu Spotify. Fitur ini MATI secara bawaan dan baru aktif jika kamu menyalakannya di pengaturan unduhan.',
           'GitHub (github.com, api.github.com): memeriksa dan mengunduh pembaruan aplikasi. GitHub menerima alamat IP-mu seperti pada permintaan web biasa.',
           'Google Fonts (fonts.googleapis.com, fonts.gstatic.com): memuat huruf tampilan saat ada internet. Google menerima alamat IP-mu. Tanpa internet, aplikasi memakai huruf sistem.',
+          'Akun dan sinkron Aurely (Google Firebase: Google Sign-In, Firebase Authentication, dan Cloud Firestore): hanya jika kamu masuk. Email, nama, alamat foto profil, playlist, artis yang diikuti, sebagian pengaturan, dan riwayat putar (sumber Listening Recap) disimpan di bawah ID akunmu dan hanya bisa dibaca akunmu. Menghapus akun ikut menghapusnya.',
+          'Cadangan cloud dan foto profil kustom (server kami, disimpan di Backblaze B2): hanya jika kamu menekan Cadangkan ke cloud atau memasang foto sendiri. Berkas dan foto disimpan di bawah ID akunmu dan ikut terhapus saat akun dihapus.',
+          'Tautan bagikan playlist (server kami, atau Firestore jika dibuat dengan akun): hanya jika kamu membuat tautan. Nama playlist dan rincian lagunya (bukan berkas audio) disimpan dan bisa dilihat siapa saja yang memegang tautannya. Tautan bisa dicabut oleh pembuatnya.',
+          'Dengar Bareng (server kami): hanya selama kamu berada di room. Lagu dan antrean milik host, posisi putar, nama depan, avatar atau foto profil, reaksi, dan saran lagu diteruskan ke anggota room. Token login hanya dipakai untuk memverifikasi akun. Data room tidak disimpan setelah room ditutup, paling lama 12 jam.',
         ],
         'Kami tidak membuat profil, tidak menggabungkan data antarlayanan, dan tidak menjual atau membagikan data kepada siapa pun.',
       ],
@@ -88,7 +92,7 @@ export const PRIVACY: LegalDoc = {
           'Mengabaikan penghemat baterai: mencegah sistem mematikan musik di latar belakang. Aplikasi hanya membuka layar pengaturan sistem, dan keputusan tetap di tanganmu.',
           'Memasang paket: memasang pembaruan APK yang kamu pilih sendiri untuk diunduh.',
         ],
-        'Aurely tidak meminta akses ke kontak, lokasi, kamera, mikrofon, SMS, atau foto.',
+        'Aurely tidak meminta akses ke kontak, lokasi, mikrofon, SMS, atau foto. Kamera hanya diminta saat kamu menekan Pindai kode QR untuk bergabung ke room Dengar Bareng; gambarnya diolah di perangkat dan tidak disimpan atau diunggah.',
       ],
     },
     {
@@ -98,7 +102,7 @@ export const PRIVACY: LegalDoc = {
         [
           'Tidak menampilkan iklan atau menjual ruang iklan.',
           'Tidak memasang analitik, pelacak, atau pelaporan error pihak ketiga.',
-          'Tidak mengirim isi playlist, riwayat, atau daftar unduhanmu ke server kami.',
+          'Tidak mengirim isi playlist atau riwayatmu ke mana pun tanpa kamu memakai akun, cadangan cloud, tautan bagikan, atau Dengar Bareng (bagian 4).',
           'Tidak menjual data apa pun.',
         ],
       ],
@@ -107,21 +111,21 @@ export const PRIVACY: LegalDoc = {
       id: 'situs',
       title: '7. Situs web',
       body: [
-        'Situs web Aurely hanya halaman informasi dan tautan unduhan. Situs tidak memakai akun, cookie pelacak, atau analitik. Penyedia hosting dan CDN dapat mencatat log akses standar (misalnya alamat IP dan jenis peramban) untuk keamanan dan operasional. Tombol unduh membawamu ke GitHub, yang punya kebijakan privasinya sendiri. Formulir saran dan ulasan tidak mengirim apa pun ke server kami: isinya hanya dipindahkan ke email atau halaman GitHub Issues yang kamu buka, dan baru terkirim setelah kamu menekan kirim di sana. Masukan lewat GitHub Issues tampil publik dan tunduk pada kebijakan GitHub.',
+        'Situs web Aurely hanya halaman informasi dan tautan unduhan. Situs tidak memakai akun, cookie pelacak, atau analitik. Penyedia hosting dan CDN dapat mencatat log akses standar (misalnya alamat IP dan jenis peramban) untuk keamanan dan operasional. Tombol unduh membawamu ke GitHub, yang punya kebijakan privasinya sendiri. Halaman tautan bagikan mengambil data playlist dari server kami atau Firestore untuk menampilkannya. Formulir saran dan ulasan tidak mengirim apa pun ke server kami: isinya hanya dipindahkan ke email atau halaman GitHub Issues yang kamu buka, dan baru terkirim setelah kamu menekan kirim di sana. Masukan lewat GitHub Issues tampil publik dan tunduk pada kebijakan GitHub.',
       ],
     },
     {
       id: 'keamanan',
       title: '8. Penyimpanan dan keamanan',
       body: [
-        'Karena data tinggal di perangkatmu, keamanannya bergantung pada perangkatmu (kunci layar, pembaruan sistem). Berkas cadangan yang kamu ekspor tidak dienkripsi, jadi simpan di tempat yang kamu percaya. Tidak ada sistem yang sepenuhnya bebas risiko, dan kami tidak bisa menjamin keamanan mutlak.',
+        'Keamanan data di perangkat bergantung pada perangkatmu (kunci layar, pembaruan sistem). Data akun dibatasi agar hanya bisa dibaca akunmu. Berkas cadangan yang kamu ekspor tidak dienkripsi, jadi simpan di tempat yang kamu percaya. Tidak ada sistem yang sepenuhnya bebas risiko, dan kami tidak bisa menjamin keamanan mutlak.',
       ],
     },
     {
       id: 'anak',
       title: '9. Anak-anak',
       body: [
-        'Aplikasi tidak meminta data pribadi dari siapa pun, termasuk anak-anak, dan kami tidak sengaja mengumpulkannya. Orang tua atau wali yang khawatir tentang apa yang diputar anaknya sebaiknya mengawasi pemakaian aplikasi.',
+        'Aplikasi tidak mewajibkan data pribadi dari siapa pun, dan kami tidak sengaja mengumpulkan data anak-anak di luar yang diperlukan fitur opsional di bagian 4. Orang tua atau wali yang khawatir tentang apa yang diputar anaknya sebaiknya mengawasi pemakaian aplikasi.',
       ],
     },
     {
@@ -134,7 +138,7 @@ export const PRIVACY: LegalDoc = {
           'Cabut izin notifikasi kapan saja lewat pengaturan sistem.',
           'Biarkan opsi sumber audio cadangan pihak ketiga tetap mati.',
         ],
-        'Kami tidak menyimpan data pribadimu, jadi tidak ada data di sisi kami yang perlu dihapus atau diserahkan. Untuk data yang dipegang layanan pihak ketiga di bagian 4, hubungi layanan tersebut langsung.',
+        'Jika punya akun, kamu bisa menghapusnya dari dalam aplikasi; data sinkron, cadangan, foto, dan tautan bagikan akun ikut dihapus. Untuk data yang dipegang layanan pihak ketiga di bagian 4, hubungi layanan tersebut langsung.',
       ],
     },
     {

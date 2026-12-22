@@ -1,4 +1,4 @@
-# Riwayat perubahan MusicVerse (arsip)
+# Riwayat perubahan Aurely (arsip)
 
 Gabungan semua catatan versi lama, terbaru di atas. Catatan versi terbaru ada di `CHANGES-0.5.54.7.md`.
 Tiap bagian diawali komentar `sumber:` dengan nama berkas aslinya.
@@ -10,7 +10,7 @@ Files: src/utils/motion.ts (baru), src/pages/ThemeSettingsPage.tsx, src/pages/Se
 
 1. Saklar Kurangi gerakan (Pengaturan > Tema > Gerakan)
    - Sebelumnya aplikasi hanya mengikuti preferensi sistem (`prefers-reduced-motion`). Kini ada saklar sendiri; efektifnya = saklar menyala ATAU sistem memintanya. Bila sistem yang memintanya, saklar terkunci menyala dan hintnya menjelaskan.
-   - Bawaan MATI. Pilihan disimpan di `musicverse:reduce-motion:v1` (ikut tercermin ke berkas data APK seperti pengaturan lain).
+   - Bawaan MATI. Pilihan disimpan di `aurely:reduce-motion:v1` (ikut tercermin ke berkas data APK seperti pengaturan lain).
    - `src/utils/motion.ts`: `prefersReducedMotion()` (dipakai semua kode JS animasi), `setReduceMotion`, `useReduceMotion`, `initMotion` (dipanggil di main.tsx sesudah penyimpanan dimuat). Kondisi efektif dicerminkan ke `html.reduce-motion`.
    - Semua `matchMedia('(prefers-reduced-motion: reduce)')` di kode diganti `prefersReducedMotion()` (seret sheet, pegas pemutar, mini player, banner, geser pilih, FLIP daftar, karaoke, marquee, tutorial, dll).
    - `index.css`: blok `@media (prefers-reduced-motion)` kini punya padanan `html.reduce-motion` (animasi/transisi dinolkan; kartu mini player tetap membuka).
@@ -61,13 +61,13 @@ Files: src/services/lyricsApi.ts, src/services/wordLyrics.ts, src/services/equal
 
 4. Geser waktu lirik per lagu
    - Tombol "- Lambat" dan "Cepat +" (langkah 0,2 dtk, batas +-30 dtk) di atas lirik, plus Reset. Tahan baris untuk menyelaraskan tetap ada.
-   - Offset kini satu sumber (`utils/lyricOffset.ts`, kunci lama `musicverse:lyricsOffset:` tetap dipakai): panel penuh dan strip lirik mini player selalu sama. Catatan: widget layar utama (APK) mengambil offset saat lagu mulai, jadi perubahan di tengah lagu baru terasa di lagu berikutnya.
+   - Offset kini satu sumber (`utils/lyricOffset.ts`, kunci lama `aurely:lyricsOffset:` tetap dipakai): panel penuh dan strip lirik mini player selalu sama. Catatan: widget layar utama (APK) mengambil offset saat lagu mulai, jadi perubahan di tengah lagu baru terasa di lagu berikutnya.
 
 5. Rangkuman: streak dengar
    - Kartu "Streak sekarang" (hari ini atau kemarin masih dihitung), "Streak terpanjang", dan jumlah hari aktif di periode. Dihitung dari log Riwayat (maksimal 1.500 putaran terakhir), tidak terpengaruh pilihan periode.
 
 6. Equalizer: preset buatan sendiri
-   - Saat posisi slider berupa Custom, bisa disimpan dengan nama (maks. 10 preset, nama maks. 20 huruf, tidak boleh sama dengan preset bawaan). Preset sendiri tampil bersama preset bawaan dan bisa dihapus. Disimpan di `musicverse:eq:presets:v1`.
+   - Saat posisi slider berupa Custom, bisa disimpan dengan nama (maks. 10 preset, nama maks. 20 huruf, tidak boleh sama dengan preset bawaan). Preset sendiri tampil bersama preset bawaan dan bisa dihapus. Disimpan di `aurely:eq:presets:v1`.
 
 Catatan
 - Tidak butuh APK baru untuk lirik, streak, maupun preset EQ (semua JS); preset EQ hanya terlihat di APK karena halaman Equalizer khusus APK. Bisa lewat pembaruan OTA.
@@ -327,9 +327,9 @@ Catatan
 
 # 0.5.51.7 (layar penuh sampai kamera, glow pemutar mini lebih lembut, buka-ulang ikon lebih andal)
 
-Files: native/android/java/{MainActivity,MusicVerseNativePlugin,PlaybackService,RelaunchActivity}.java, src/components/player/NativeMediaSync.tsx, src/native/musicVerseNative.ts, scripts/setup-android.mjs, src/components/player/{MiniPlayer,LyricsPanel}.tsx, src/pages/SearchPage.tsx, src/components/layout/MobileHeader.tsx, src/index.css,
+Files: native/android/java/{MainActivity,AurelyNativePlugin,PlaybackService,RelaunchActivity}.java, src/components/player/NativeMediaSync.tsx, src/native/aurelyNative.ts, scripts/setup-android.mjs, src/components/player/{MiniPlayer,LyricsPanel}.tsx, src/pages/SearchPage.tsx, src/components/layout/MobileHeader.tsx, src/index.css,
 semua komponen yang memakai safe-area (BottomNav, MobileHeader, AppShell, FullPlayer, LyricsPanel, QueuePanel, sheet-sheet menu, TrackMenuContext, dst.),
-src/tour/steps.ts (entri Yang baru 0.5.51.7), src/native/musicVerseNative.ts (komentar), package.json (appVersion 0.5.51.7), CHANGES.md (0.5.51.5 diarsipkan), PROJECT_STRUCTURE.md
+src/tour/steps.ts (entri Yang baru 0.5.51.7), src/native/aurelyNative.ts (komentar), package.json (appVersion 0.5.51.7), CHANGES.md (0.5.51.5 diarsipkan), PROJECT_STRUCTURE.md
 
 1. Layar penuh sampai area kamera (APK baru)
    - Penyebab: WebView berada di bawah status bar, jadi strip paling atas hanya latar jendela. `MainActivity.enableEdgeToEdge()`: jendela tidak menyisakan
@@ -384,7 +384,7 @@ Catatan
 
 # 0.5.51.5 (ikon buka-ulang otomatis, tutorial bisa dicoba, disc lebih besar)
 
-Files: native/android/java/{MainActivity,MusicVerseNativePlugin}.java, src/native/musicVerseNative.ts,
+Files: native/android/java/{MainActivity,AurelyNativePlugin}.java, src/native/aurelyNative.ts,
 src/tour/{steps,TourHost,PracticeStage,DemoStage}.ts(x) (entri Yang baru 0.5.51.5), src/components/player/{MiniPlayer,MiniBubble,FullPlayer}.tsx,
 src/index.css, tailwind.config.js, package.json (appVersion 0.5.51.5), CHANGES.md (0.5.51 diarsipkan), PROJECT_STRUCTURE.md
 
@@ -426,13 +426,13 @@ Catatan
 
 # 0.5.51 (tema -> layar pembuka & ikon)
 
-Files: index.html, src/native/appearance.ts (baru), src/native/musicVerseNative.ts, src/main.tsx, src/pages/ThemeSettingsPage.tsx, src/tour/steps.ts (entri Yang baru), package.json (version 0.5.51),
-native/android/java/{MainActivity,MusicVerseNativePlugin}.java, native/android/icon-presets.json (baru),
+Files: index.html, src/native/appearance.ts (baru), src/native/aurelyNative.ts, src/main.tsx, src/pages/ThemeSettingsPage.tsx, src/tour/steps.ts (entri Yang baru), package.json (version 0.5.51),
+native/android/java/{MainActivity,AurelyNativePlugin}.java, native/android/icon-presets.json (baru),
 native/android/res/{drawable,mipmap-*,mipmap-anydpi-v26,values} (varian ikon), scripts/setup-android.mjs, scripts/gen-icon-variants.py (baru)
 
 Warna tema kini ikut ke:
-1. Animasi boot (splash web): latar, 4 batang logo, dan nama "MusicVerse" memakai warna tema (mode gelap/terang ikut). Warna dibaca dari cache
-   `musicverse:splash:v1` di localStorage yang ditulis aplikasi tiap tema berubah, jadi sudah benar sejak frame pertama splash.
+1. Animasi boot (splash web): latar, 4 batang logo, dan nama "Aurely" memakai warna tema (mode gelap/terang ikut). Warna dibaca dari cache
+   `aurely:splash:v1` di localStorage yang ditulis aplikasi tiap tema berubah, jadi sudah benar sejak frame pertama splash.
    Tema berubah -> dipakai pada pembukaan berikutnya. Aksen "ikut sampul lagu" tidak dipakai (splash tidak boleh berubah tiap lagu).
 2. Latar jendela native: MainActivity memasang warna latar tema (jendela + WebView) sehingga tema terang tidak diawali kedipan gelap.
    Splash sistem Android 12+ sendiri tetap #121212 (tidak bisa diubah per-pengguna); latar splash web memudar dari #121212 ke warna tema.
@@ -446,7 +446,7 @@ Catatan
   (splash web tetap ikut tema lewat OTA; APK lama menolak setAppearance dengan UNIMPLEMENTED dan diabaikan).
 - Sebagian peluncur melepas pintasan ikon yang sudah ditempel di layar utama saat alias berganti (termasuk sekali saat update pertama,
   karena pintu LAUNCHER pindah ke alias). Pengguna perlu menempel ulang dari laci aplikasi.
-- Mengubah preset tema atau ikon dasar: jalankan `python3 scripts/gen-icon-variants.py` (butuh Pillow), dan samakan ICON_IDS di MusicVerseNativePlugin.java
+- Mengubah preset tema atau ikon dasar: jalankan `python3 scripts/gen-icon-variants.py` (butuh Pillow), dan samakan ICON_IDS di AurelyNativePlugin.java
   (setup-android.mjs memeriksa kecocokannya dan berhenti dengan pesan jelas bila ada yang kurang).
 
 ---
@@ -600,7 +600,7 @@ Hanya JS/CSS (`utils/theme.ts`, `index.css`), tidak butuh APK baru.
 ## Tema (Pengaturan > Tema)
 - **Pratinjau menempel** (`sticky top-0`) di atas area scroll dan dibuat lebih ringkas (±40% lebih pendek: 2 baris lagu, mini player, nav), jadi perubahan terlihat langsung saat menggulir pengaturan.
 - **Acak tema**: satu ketukan membuat tema Kustom serasi (satu rona untuk aksen dan latar, kecerahan latar tetap di rentang aman per mode). `randomThemePatch()` di `utils/theme.ts`.
-- **Tema tersimpan**: simpan tema aktif (maks. 6), ketuk untuk memakai, tombol × untuk menghapus. Disimpan sebagai kode `MVT1.…` di `musicverse:theme:saved:v1`; tema yang sama tidak digandakan.
+- **Tema tersimpan**: simpan tema aktif (maks. 6), ketuk untuk memakai, tombol × untuk menghapus. Disimpan sebagai kode `MVT1.…` di `aurely:theme:saved:v1`; tema yang sama tidak digandakan.
 - **Cahaya latar**: semburat aksen di atas layar aplikasi (`.mv-glow`, dipasang di `AppShell`), ikut tampil di pratinjau. Ikut terkirim di kode bagikan tema (kode lama tetap valid, glow mati).
 - Tombol "Kembali ke tema bawaan" juga mematikan cahaya latar.
 - Cek tipe `utils/theme.ts` lulus dan logika acak/simpan/kode sudah diuji lewat Node. Halaman React belum dikompilasi penuh dan belum dicoba di perangkat.
@@ -617,7 +617,7 @@ Hanya JS/CSS (`utils/theme.ts`, `index.css`), tidak butuh APK baru.
 
 ## Widget: jaring pengaman saat gagal digambar (APK 0.5.50.1)
 - Laporan: widget Besar menampilkan "Problem loading widget" di layar utama.
-- `MusicVerseWidget.update()` kini bertahap: gambar penuh, lalu tanpa sampul, lalu `safeViews()` (judul + nama galat singkat di baris artis, ketukan tetap membuka aplikasi). Juga menangkap `OutOfMemoryError`, dan `load`/`sizeDp` ikut dilindungi.
+- `AurelyWidget.update()` kini bertahap: gambar penuh, lalu tanpa sampul, lalu `safeViews()` (judul + nama galat singkat di baris artis, ketukan tetap membuka aplikasi). Juga menangkap `OutOfMemoryError`, dan `load`/`sizeDp` ikut dilindungi.
 - Bila widget kini menampilkan "Gagal menggambar: …", nama galatnya menunjuk penyebab sebenarnya.
 - Penyebab asli belum dipastikan (tidak ada logcat). `appVersion` 0.5.50.1 (versionCode 55001).
 
@@ -693,7 +693,7 @@ Perubahan (`MiniPlayer.tsx`, `tailwind.config.js`):
 - ⚠️ Butuh **APK baru** (Java + resource native berubah). Pratinjau di daftar widget hanya muncul setelah APK 0.5.47 terpasang.
 - `previewLayout` dihapus dari semua `widget_*_info.xml`: peluncur pabrikan memakainya lebih dulu lalu gagal dan jatuh ke kotak abu-abu + ikon app. Kini hanya `previewImage` (PNG) yang dipakai.
 - `setup-android.mjs` membuang sisa `drawable/widget_preview_*.xml` (vektor lama) dari proyek android hasil build sebelumnya.
-- Layar atur widget (`MusicVerseWidgetConfigActivity.java`): tema **hijau** (latar gelap kehijauan, aksen #1DB954, wallpaper pratinjau hijau),
+- Layar atur widget (`AurelyWidgetConfigActivity.java`): tema **hijau** (latar gelap kehijauan, aksen #1DB954, wallpaper pratinjau hijau),
   dan UI dikecilkan (judul/chip/saklar/penggeser lebih kecil, penggeser persen sebaris dengan namanya, tombol Selesai lebih tipis) supaya hampir semua terlihat tanpa menggulir.
 - Warna aksen bawaan widget baru: hijau #1DB954 (widget yang sudah dipasang tetap memakai pilihannya).
 - Belum dikompilasi/diuji di perangkat.
@@ -728,7 +728,7 @@ Perubahan (`MiniPlayer.tsx`, `tailwind.config.js`):
 
 <!-- sumber: CHANGES-0.5.46.13.md -->
 
-# MusicVerse 0.5.46.13 — Animasi logo saat buka aplikasi lebih mulus, dan ditahan lebih lama
+# Aurely 0.5.46.13 — Animasi logo saat buka aplikasi lebih mulus, dan ditahan lebih lama
 
 Hanya JS/HTML (tanpa APK baru).
 
@@ -762,7 +762,7 @@ Hanya diperiksa lewat kode (tanpa perangkat / emulator). Kalau masih terasa kura
 
 <!-- sumber: CHANGES-0.5.46.12.md -->
 
-# MusicVerse 0.5.46.12 — "Sudah ada di playlist ..." muncul di semua daftar lagu dan mengenali lagu yang sama dari sumber lain
+# Aurely 0.5.46.12 — "Sudah ada di playlist ..." muncul di semua daftar lagu dan mengenali lagu yang sama dari sumber lain
 
 Hanya JS (tanpa APK baru).
 
@@ -790,7 +790,7 @@ sama dari album, daftar lagu artis, atau sumber dengan ID/URL lain tidak ditanda
 
 <!-- sumber: CHANGES-0.5.46.11.md -->
 
-# MusicVerse 0.5.46.11 — Tombol Sebelumnya di notifikasi tetap berfungsi setelah layar mati beberapa menit
+# Aurely 0.5.46.11 — Tombol Sebelumnya di notifikasi tetap berfungsi setelah layar mati beberapa menit
 
 ⚠️ Butuh **APK baru** (Java + plugin berubah) dan build JS baru.
 
@@ -806,8 +806,8 @@ pertama) tidak ada di sana. Riwayat kosong -> `chainPrevious()` gagal -> jatuh k
 ## Perubahan
 - `useAudioPlayerController.ts`: ikut menyerahkan sampai 3 lagu tepat SEBELUM lagu aktif (`previous`) bersama daftar berikutnya,
   diambil dari cache resolve yang sudah ada (tanpa jaringan, tautan ≤ 90 menit). Tanda tangan publish ikut memuat daftar ini.
-- `audioEngine.ts` / `musicVerseNative.ts`: `setUpcoming` / `engineSetUpcoming` menerima `previous` (opsional; APK lama mengabaikan).
-- `MusicVerseNativePlugin.java`: pengurai butir dipisah (`parseUpcomingItems`), dipakai untuk `items` dan `previous`.
+- `audioEngine.ts` / `aurelyNative.ts`: `setUpcoming` / `engineSetUpcoming` menerima `previous` (opsional; APK lama mengabaikan).
+- `AurelyNativePlugin.java`: pengurai butir dipisah (`parseUpcomingItems`), dipakai untuk `items` dan `previous`.
 - `PlaybackService.java`: bekal `prevSeed`; `chainPrevious()` memakai `history` dulu, bila kosong/kedaluwarsa memakai `prevSeed`
   (termasuk `ytId` supaya tautan mati bisa diambil ulang). Jalur "JS setengah beku" (jaring pengaman 4 dtk) kini juga mencoba
   pindah ke lagu sebelumnya, bukan langsung mengulang lagu aktif.
@@ -823,7 +823,7 @@ pertama) tidak ada di sana. Riwayat kosong -> `chainPrevious()` gagal -> jatuh k
 
 <!-- sumber: CHANGES-0.5.46.10.md -->
 
-# MusicVerse 0.5.46.10 — Lagu yang sama dikenali sebagai "sedang diputar" dari sumber mana pun
+# Aurely 0.5.46.10 — Lagu yang sama dikenali sebagai "sedang diputar" dari sumber mana pun
 
 Hanya JS (tanpa APK baru).
 
@@ -851,7 +851,7 @@ Hanya cek sintaks (tanpa node_modules / typecheck penuh).
 
 <!-- sumber: CHANGES-0.5.46.9.md -->
 
-# MusicVerse 0.5.46.9 — Animasi mini player ke pemutar penuh lebih mulus
+# Aurely 0.5.46.9 — Animasi mini player ke pemutar penuh lebih mulus
 
 Hanya JS/CSS (tanpa APK baru).
 
@@ -878,7 +878,7 @@ Hanya JS/CSS (tanpa APK baru).
 
 <!-- sumber: CHANGES-0.5.46.8.md -->
 
-# MusicVerse 0.5.46.8 — Lirik layar penuh + notifikasi tidak ikut hilang saat gangguan sesaat
+# Aurely 0.5.46.8 — Lirik layar penuh + notifikasi tidak ikut hilang saat gangguan sesaat
 
 ⚠️ Notifikasi: butuh **APK baru** (`PlaybackService.java` berubah). Lirik layar penuh: hanya JS.
 
@@ -895,7 +895,7 @@ Hanya JS/CSS (tanpa APK baru).
 
 ## Belum diuji
 Tidak dikompilasi/diuji di perangkat (tanpa Android SDK); hanya cek sintaks TS. Penyebab notifikasi hilang adalah dugaan dari kode:
-bila masih terjadi, kirim `adb logcat -s MusicVerse` saat kejadian.
+bila masih terjadi, kirim `adb logcat -s Aurely` saat kejadian.
 
 
 
@@ -903,7 +903,7 @@ bila masih terjadi, kirim `adb logcat -s MusicVerse` saat kejadian.
 
 <!-- sumber: CHANGES-0.5.46.7.md -->
 
-# MusicVerse 0.5.46.7 — Klik notifikasi saat lagu jalan tidak lagi "mundur" ke keadaan app lama
+# Aurely 0.5.46.7 — Klik notifikasi saat lagu jalan tidak lagi "mundur" ke keadaan app lama
 
 ## Masalah
 Lagu diputar (mis. menit 5), notifikasi diklik: lagu benar tapi app berperilaku seperti baru dibuka setelah lama
@@ -932,12 +932,12 @@ tunggu menit 5, klik notifikasi — posisi harus lanjut dan tombol jeda langsung
 
 <!-- sumber: CHANGES-0.5.46.6.md -->
 
-# MusicVerse 0.5.46.6 — Layar atur widget meniru Auralys (kaca, kilau, ketebalan, frost, progres, suka)
+# Aurely 0.5.46.6 — Layar atur widget meniru Auralys (kaca, kilau, ketebalan, frost, progres, suka)
 
 ⚠️ Butuh **APK baru** (kode native, layout, dan drawable berubah). Belum dikompilasi di perangkat (tidak ada Android SDK di sini).
 
 ## Yang ditiru dari Auralys 4.3.2 (layar "Widget settings")
-| Auralys | MusicVerse |
+| Auralys | Aurely |
 |---|---|
 | Style: Glass / Clear glass / Dark / Light / Cover colour | Gaya: Kaca / Kaca bening / Gelap / Terang / Warna sampul |
 | Accent colour: From the cover + 8 warna | Dari sampul + 8 warna (ungu, biru, teal, hijau, kuning, oranye, merah muda, merah) + Warna kustom (lipat) |
@@ -953,7 +953,7 @@ tunggu menit 5, klik notifikasi — posisi harus lanjut dan tombol jeda langsung
 
 ## Perubahan teknis
 - `WidgetGlass.java` (baru): latar widget digambar jadi satu bitmap: sampul diburamkan (Frost), kilau diagonal, tepi lensa + bingkai, sudut dari persen. Di-cache; ukuran mengikuti ukuran widget (`onAppWidgetOptionsChanged`).
-- `MusicVerseWidgetConfig`: field baru `glassShine`, `glassThickness`, `roundness`, `frost`, `showProgress`, `showTime`, `showLike`, tema `THEME_CLEAR_GLASS`. Pengaturan lama dimigrasi (sudut 3 tingkat → persen).
+- `AurelyWidgetConfig`: field baru `glassShine`, `glassThickness`, `roundness`, `frost`, `showProgress`, `showTime`, `showLike`, tema `THEME_CLEAR_GLASS`. Pengaturan lama dimigrasi (sudut 3 tingkat → persen).
 - Bilah progres + waktu di widget Tinggi 2×3 dan Besar 4×2; diperbarui tiap detik lewat `partiallyUpdateAppWidget` (hanya bilah dan teks waktu, dilewati saat layar mati).
 - Tombol suka di widget Besar 4×2: widget → `PlaybackService.dispatch("like")` → event `mediaAction: like` → `NativeMediaSync` memanggil `toggleLike` (sama dengan hati di pemutar penuh). Status hati disinkronkan balik lewat `setWidgetLiked({ title, liked })`.
 - Layar atur ditata ulang mengikuti Auralys: judul serif, pratinjau di atas latar keemasan, penggeser terisi dengan penunjuk berdiri, chip bergaris, saklar besar.
@@ -978,7 +978,7 @@ Di pemutar penuh baris aktif disorot utuh (tanpa sapuan per kata); mini player t
 
 <!-- sumber: CHANGES-0.5.46.5.md -->
 
-# MusicVerse 0.5.46.5 — Widget dirapikan: warna bisa digeser, tanpa ukuran kembar, teks lebih besar, ada pratinjau
+# Aurely 0.5.46.5 — Widget dirapikan: warna bisa digeser, tanpa ukuran kembar, teks lebih besar, ada pratinjau
 
 ⚠️ Butuh **APK baru** (kode native, layout, dan manifest berubah).
 
@@ -991,7 +991,7 @@ Di pemutar penuh baris aktif disorot utuh (tanpa sapuan per kata); mini player t
 - Daftar widget tidak diurutkan dari yang terkecil.
 
 ## Perubahan
-**Warna bisa digeser** (`MusicVerseWidgetConfigActivity.java`)
+**Warna bisa digeser** (`AurelyWidgetConfigActivity.java`)
 - Tiga penggeser berlintasan gradien: **Rona**, **Saturasi**, **Kecerahan**, plus kolom hex dua arah dan 8 warna siap pakai. Pratinjau berubah langsung saat digeser.
 - Penggeser memanggil `requestDisallowInterceptTouchEvent`, jadi seretan tidak dicuri ScrollView. Baris chip tidak lagi `HorizontalScrollView` (dibungkus ke baris berikutnya).
 
@@ -999,7 +999,7 @@ Di pemutar penuh baris aktif disorot utuh (tanpa sapuan per kata); mini player t
 - Bilah **Batal / Simpan** tetap di bawah, tombol & chip tinggi 40–52 dp, teks 14–17 sp, saklar untuk "Tampilkan".
 
 **Tanpa ukuran kembar**
-- Widget **Standar 4×1** dihapus dari daftar widget (kembar dengan Strip 4×1). Kelas `MusicVerseWidget` tetap terdaftar di manifest **hanya** sebagai penerima tombol (tanpa `intent-filter`/`meta-data`). `setup-android.mjs` membuang entri Standar lama dari manifest yang sudah ada (idempoten, sudah diuji di manifest tiruan).
+- Widget **Standar 4×1** dihapus dari daftar widget (kembar dengan Strip 4×1). Kelas `AurelyWidget` tetap terdaftar di manifest **hanya** sebagai penerima tombol (tanpa `intent-filter`/`meta-data`). `setup-android.mjs` membuang entri Standar lama dari manifest yang sudah ada (idempoten, sudah diuji di manifest tiruan).
 - Sisa lima bentuk: Mini 1×1, Strip 4×1, Kotak 2×2, Tinggi 2×3, Besar 4×2 (Auralys: 1×1, 4×1, 2×2, 2×4, 4×2).
 
 **Urut dari terkecil**
@@ -1030,7 +1030,7 @@ Skala "Kecil" 0,88 → 0,93; "Besar" 1,18 → 1,2.
 
 <!-- sumber: CHANGES-0.5.46.4.md -->
 
-# MusicVerse 0.5.46.4 — Gestur mini player <-> pemutar penuh dibuat halus
+# Aurely 0.5.46.4 — Gestur mini player <-> pemutar penuh dibuat halus
 
 ## Masalah
 - Seret mini player ke atas: kartu hanya bergeser sedikit, pemutar penuh baru muncul (animasi berbasis waktu) SETELAH jari dilepas, jadi terasa patah-patah.
@@ -1055,7 +1055,7 @@ Skala "Kecil" 0,88 → 0,93; "Besar" 1,18 → 1,2.
 
 <!-- sumber: CHANGES-0.5.46.3.md -->
 
-# 🎵 MusicVerse 0.5.46.3
+# 🎵 Aurely 0.5.46.3
 
 > Dibangun di atas 0.5.46 (rilis gabungan 0.5.44 → 0.5.62, lihat `CHANGES-0.5.46.md`). Isi: **widget layar utama lebih banyak + bisa diatur** dan **animasi tarik mini player ↔ pemutar penuh lebih halus**. Nomor versi aplikasi (`appVersion` di `package.json` dan APK): **0.5.46.3** (versionCode 54603).
 
@@ -1065,7 +1065,7 @@ Skala "Kecil" 0,88 → 0,93; "Besar" 1,18 → 1,2.
 
 
 ## 🧩 Widget lebih banyak + bisa diatur
-Terinspirasi widget Auralys (5 bentuk + layar atur). Sebelumnya MusicVerse hanya punya 1 widget (4×1) tanpa pengaturan.
+Terinspirasi widget Auralys (5 bentuk + layar atur). Sebelumnya Aurely hanya punya 1 widget (4×1) tanpa pengaturan.
 
 ## ✨ 6 bentuk widget
 | Bentuk | Ukuran | Isi |
@@ -1092,8 +1092,8 @@ Dibuka saat widget ditambahkan, dan lewat **tekan lama widget > Atur ulang** (An
 Pengaturan terakhir yang disimpan jadi bawaan untuk widget baru berikutnya. Pengaturan dihapus otomatis saat widget dihapus.
 
 ## 🔧 Berkas
-- Baru: `MusicVerseWidget{Square,Tall,Large,Strip,Tiny}.java`, `MusicVerseWidgetConfig.java`, `MusicVerseWidgetConfigActivity.java`, `WidgetColors.java` (hitungan warna murni, ada tesnya), layout `widget_{square,tall,large,strip,tiny}.xml`, `res/xml/widget_*_info.xml`, `res/drawable/widget_bg_{square,round,pill}.xml`
-- Diubah: `MusicVerseWidget.java` (kini mengurus semua bentuk), `widget_player.xml`, `widget_player_info.xml`, `scripts/setup-android.mjs` (receiver + layar atur; manifest lama otomatis ditambah, XML provider diisi appId), `AndroidManifest.additions.xml`
+- Baru: `AurelyWidget{Square,Tall,Large,Strip,Tiny}.java`, `AurelyWidgetConfig.java`, `AurelyWidgetConfigActivity.java`, `WidgetColors.java` (hitungan warna murni, ada tesnya), layout `widget_{square,tall,large,strip,tiny}.xml`, `res/xml/widget_*_info.xml`, `res/drawable/widget_bg_{square,round,pill}.xml`
+- Diubah: `AurelyWidget.java` (kini mengurus semua bentuk), `widget_player.xml`, `widget_player_info.xml`, `scripts/setup-android.mjs` (receiver + layar atur; manifest lama otomatis ditambah, XML provider diisi appId), `AndroidManifest.additions.xml`
 - Tes warna: lihat `native/android/test/README.md`
 
 ## ⚠️ Belum / batas
@@ -1133,7 +1133,7 @@ Dari rekaman layar: tarik full player ke bawah terasa patah di akhir, dan tarik 
 
 <!-- sumber: CHANGES-0.5.46.md -->
 
-# 🎵 MusicVerse 0.5.46
+# 🎵 Aurely 0.5.46
 
 > Rilis gabungan **0.5.44 → 0.5.62**. Catatan per versi 0.5.44 sampai 0.5.62 (sebelumnya satu berkas per versi) digabung di sini, urut dari yang terlama, isinya apa adanya. Nomor versi aplikasi di `package.json` dan APK: **0.5.46**.
 
@@ -1183,7 +1183,7 @@ Tiap bagian di bawah memuat bagian **Belum / batas** miliknya; banyak yang belum
 - iOS Safari mengabaikan `audio.volume`, jadi tidak berpengaruh di sana.
 - Saat pindah lagu dengan crossfade, redaman lagu baru berlaku begitu info lagu itu terpasang (bisa ada selisih beberapa dB yang terdengar sebagai lompatan kecil di tengah crossfade).
 ### Pengaturan
-- Pengaturan > Pemutaran > **Normalisasi volume** (APK). **Menyala secara bawaan**, tersimpan di `musicverse:volnorm:v1`. Di web (tanpa halaman Pemutaran) selalu menyala.
+- Pengaturan > Pemutaran > **Normalisasi volume** (APK). **Menyala secara bawaan**, tersimpan di `aurely:volnorm:v1`. Di web (tanpa halaman Pemutaran) selalu menyala.
 ### Teknis
 - File baru: `services/volumeNorm.ts`, `components/player/VolumeNormSync.tsx` (dipasang di `App.tsx`).
 - Diubah: `plugins/types.ts`, `plugins/ytmusic.ts`, `plugins/registry.ts`, `types/spotify.ts`, `services/audioEngine.ts`, `pages/PlaybackSettingsPage.tsx`.
@@ -1226,7 +1226,7 @@ Tiap bagian di bawah memuat bagian **Belum / batas** miliknya; banyak yang belum
 - Daftar telusur Android Auto, pencarian radio, dan resolver YouTube tetap di JS (item berikutnya).
 ### Teknis
 - Baru: `native/android/java/PlayJournal.java`, `src/native/playJournal.ts`.
-- Diubah: `PlaybackService.java` (`UpcomingItem`/`HistoryItem` + `trackId`/`trackUrl`, `journalPlay`), `MusicVerseNativePlugin.java` (`playJournalRead`, `playJournalClear`, parsing `trackId`/`trackUrl`), `src/native/musicVerseNative.ts`, `src/services/audioEngine.ts`, `src/hooks/useAudioPlayerController.ts`, `src/utils/playLog.ts`, `src/context/LibraryContext.tsx`.
+- Diubah: `PlaybackService.java` (`UpcomingItem`/`HistoryItem` + `trackId`/`trackUrl`, `journalPlay`), `AurelyNativePlugin.java` (`playJournalRead`, `playJournalClear`, parsing `trackId`/`trackUrl`), `src/native/aurelyNative.ts`, `src/services/audioEngine.ts`, `src/hooks/useAudioPlayerController.ts`, `src/utils/playLog.ts`, `src/context/LibraryContext.tsx`.
 - APK lama: `playJournalRead` melempar UNIMPLEMENTED, ditangkap dan diabaikan (Riwayat berjalan seperti biasa).
 - **Perubahan native: perlu build APK baru** (naikkan `version`). Belum dibuild atau diuji di perangkat; sintaks TS dicek (transpile), Java hanya keseimbangan kurung (javac tidak tersedia).
 
@@ -1247,7 +1247,7 @@ Tiap bagian di bawah memuat bagian **Belum / batas** miliknya; banyak yang belum
 - Resolve audio untuk lagu non-unduhan tetap oleh JS: memutar dari mobil saat app belum berjalan masih bergantung pada app terbuka (batas lama Android 10+).
 - Unduhan di mobil memakai urutan `savedAt` (terbaru dulu), bukan urutan playlist asal.
 ### Teknis
-- Diubah: `AutoBridge.java` (`setLibrary`, `readLibrary`), `AutoBrowserService.java` (simpul `NODE_LIKED`, `NODE_PLAYLISTS`, `NODE_DOWNLOADS`, awalan `PL_PREFIX`, `songItems`, `refresh` memberi tahu semua simpul), `MusicVerseNativePlugin.java` (`setAutoLibrary`), `src/native/musicVerseNative.ts`, `src/components/player/AutoSync.tsx` (`libraryPayload`, `tracksFromMediaId`, `tracksFromQuery`, efek 1b).
+- Diubah: `AutoBridge.java` (`setLibrary`, `readLibrary`), `AutoBrowserService.java` (simpul `NODE_LIKED`, `NODE_PLAYLISTS`, `NODE_DOWNLOADS`, awalan `PL_PREFIX`, `songItems`, `refresh` memberi tahu semua simpul), `AurelyNativePlugin.java` (`setAutoLibrary`), `src/native/aurelyNative.ts`, `src/components/player/AutoSync.tsx` (`libraryPayload`, `tracksFromMediaId`, `tracksFromQuery`, efek 1b).
 - APK lama: `setAutoLibrary` melempar UNIMPLEMENTED dan diabaikan (telusur tetap Baru diputar + Antrean).
 - **Perubahan native: perlu build APK baru** (naikkan `version`). Belum dibuild atau diuji di perangkat / Desktop Head Unit; TS dicek sintaksnya (transpile), Java hanya keseimbangan kurung.
 
@@ -1269,7 +1269,7 @@ Tiap bagian di bawah memuat bagian **Belum / batas** miliknya; banyak yang belum
 - Posisi yang disimpan sesaat setelah adopsi bisa 0 sampai detak `timeupdate` pertama.
 ### Teknis
 - Baru: `native/android/java/NativeSession.java`, `src/native/nativeSession.ts`.
-- Diubah: `PlaybackService.java` (`recordSession`), `MusicVerseNativePlugin.java` (`nativeSessionRead`, `nativeSessionClear`), `src/native/musicVerseNative.ts`, `src/services/audioEngine.ts` (`adoptNative`), `src/utils/playerSession.ts`, `src/hooks/useAudioPlayerController.ts`.
+- Diubah: `PlaybackService.java` (`recordSession`), `AurelyNativePlugin.java` (`nativeSessionRead`, `nativeSessionClear`), `src/native/aurelyNative.ts`, `src/services/audioEngine.ts` (`adoptNative`), `src/utils/playerSession.ts`, `src/hooks/useAudioPlayerController.ts`.
 - APK lama: `nativeSessionRead` melempar UNIMPLEMENTED, ditangkap dan diabaikan (perilaku lama).
 - **Perubahan native: perlu build APK baru.** Belum dibuild atau diuji di perangkat; TS dicek sintaksnya (transpile), Java hanya keseimbangan kurung (javac tidak tersedia).
 
@@ -1289,7 +1289,7 @@ Tiap bagian di bawah memuat bagian **Belum / batas** miliknya; banyak yang belum
 - Respons YouTube bisa berubah; klien yang gagal dilewati, tetapi bila semuanya gagal lagu kembali ke JS.
 ### Teknis
 - Baru: `native/android/java/YtResolver.java`.
-- Diubah: `DownloadQueue.java` (`refreshLink`, `MAX_LINK_REFRESHES`, loop unduh), `src/types/spotify.ts`, `src/plugins/registry.ts`, `src/native/downloads.ts`, `src/native/musicVerseNative.ts`.
+- Diubah: `DownloadQueue.java` (`refreshLink`, `MAX_LINK_REFRESHES`, loop unduh), `src/types/spotify.ts`, `src/plugins/registry.ts`, `src/native/downloads.ts`, `src/native/aurelyNative.ts`.
 - APK lama: field `ytId` diabaikan (perilaku lama).
 - **Perubahan native: perlu build APK baru.** Belum dibuild atau diuji di perangkat; TS dicek sintaksnya (transpile), Java hanya keseimbangan kurung (javac tidak tersedia).
 
@@ -1331,7 +1331,7 @@ Tiap bagian di bawah memuat bagian **Belum / batas** miliknya; banyak yang belum
 - Lagu dari sumber pihak ketiga / berkas lokal / unduhan tidak punya id: perilaku 0.5.51.
 - Pencarian radio (Deezer + cocokkan ke YouTube) belum dipindah (langkah berikutnya).
 ### Teknis
-- Diubah: `src/hooks/useAudioPlayerController.ts` (`load`, item upcoming), `src/services/audioEngine.ts` (`load`, `nativeLoad`, tipe `setUpcoming`), `src/native/musicVerseNative.ts`, `MusicVerseNativePlugin.java` (`engineLoad`, `engineSetUpcoming`), `PlaybackService.java` (`LoadRequest`, `engineLoad` + overload, `doLoad`).
+- Diubah: `src/hooks/useAudioPlayerController.ts` (`load`, item upcoming), `src/services/audioEngine.ts` (`load`, `nativeLoad`, tipe `setUpcoming`), `src/native/aurelyNative.ts`, `AurelyNativePlugin.java` (`engineLoad`, `engineSetUpcoming`), `PlaybackService.java` (`LoadRequest`, `engineLoad` + overload, `doLoad`).
 - APK lama menerima field `ytId` tetapi mengabaikannya; APK baru dengan JS lama: id kosong, pencarian judul + artis seperti 0.5.51.
 - **Perubahan native: perlu build APK baru.** Belum dibuild atau diuji di perangkat; TS dicek sintaksnya (transpile, tanpa error), Java hanya keseimbangan kurung (javac tidak tersedia).
 
@@ -1365,7 +1365,7 @@ Tiap bagian di bawah memuat bagian **Belum / batas** miliknya; banyak yang belum
 - **Adapter LyricsPlus** (`utils/lyricsPlus.ts`, baru): JSON `syllabus` (ms) -> `LyricLine[]`; `ttmlFromBetterLyrics`.
 - **Sinkron kata** (`utils/wordSync.ts`, baru): `wordsFor` (waktu asli, atau perkiraan berbobot persis seperti logika lama), `activeWordIndex`, `wordFill` (isi 0..1 untuk efek karaoke halus; belum dipakai UI).
 - **Provider** (`services/wordLyrics.ts`, baru): LyricsPlus (3 mirror, failover) dan BetterLyrics, dengan validasi (min. 3 baris, tidak melewati durasi lagu +12 dtk), batas waktu 4 dtk/permintaan dan 7 dtk total. **Tidak pernah melempar galat.**
-- **Preferensi** (`utils/lyricProviderPrefs.ts`, baru): saklar utama, urutan, matikan per provider (disimpan di `musicverse:lyricProviders`). Belum ada UI-nya.
+- **Preferensi** (`utils/lyricProviderPrefs.ts`, baru): saklar utama, urutan, matikan per provider (disimpan di `aurely:lyricProviders`). Belum ada UI-nya.
 - **Integrasi** (`services/lyricsApi.ts`): `fetchLyrics` kini menjalankan provider kata BERSAMAAN dengan rantai lama (`fetchLegacyLyrics`, isinya tidak diubah). Hasil kata menang hanya bila lebih baik (`shouldPreferWord`): sumber lama polos/kosong, atau sumber lama berwaktu tetapi hasil kata berwaktu KATA dan barisnya >= 60% dari sumber lama. Instrumental dari LRCLIB tidak dibantah.
 - **Cache offline** (`native/offlineLyrics.ts`): `parseResult` kini memvalidasi `words`/`agent`/`background`/`source`; field rusak dibuang, berkas lama tetap terbaca.
 - **Strip mini** (`LyricLine.tsx`, `useLyricTiming.ts`): memakai waktu kata asli bila ada; kalau tidak, perkiraan yang SAMA dengan sebelumnya (diuji: 38.412 titik waktu, 0 selisih). `WordStrip` tidak lagi menyisipkan spasi sendiri (teks kata membawa spasinya) supaya suku kata asli tidak terpisah.
@@ -1423,14 +1423,14 @@ Dasar: bedah `classes.dex` / `classes2.dex` Auralys 4.3.2 (fork Metrolist). Yang
 - **Perbaikan vokal latar** (`utils/lyricsPlus.ts`): di respons asli `isBackground` ada di tingkat KATA (`syllabus[]`), bukan baris. Kata latar kini dipisah jadi baris latar sendiri (`background: true`, penyanyi sama), serupa parser TTML. Baris yang semua katanya latar menjadi baris latar. `isBackground` tingkat baris tetap dihormati.
 - **Binimum** (`services/wordLyrics.ts`, `viaBinimum`): dicoba SEBELUM mirror LyricsPlus, seperti Auralys. `GET https://lyrics-api.binimum.org/?isrc=…`, lalu cadangan `?track&artist&album&duration`; respons `{total, source, results[{lyricsUrl, timing_type…}], error}`; hasil pertama ber-`lyricsUrl` (wajib https) diunduh sebagai TTML dan diurai `parseTtml`. Hanya APK (lyricsUrl ke host lain, tak bisa lewat proxy tetap). Hasil harus lolos `plausibleFor`, kalau tidak lanjut ke mirror.
 - **Jalur ISRC**: `PlaylistTrack.isrc?`, `WordLyricsQuery.isrc?`, `normalizeIsrc()` (huruf besar, `^[A-Z]{2}[A-Z0-9]{3}\d{7}$`, strip "-"), `lyricsApi.fetchLyrics` meneruskan `track.isrc`, helper `artistApi.fetchTrackIsrc(dzId)` (Deezer `/track/{id}`).
-- **Verifikasi parameter (dari dex Auralys)**: LyricsPlus `/v2/lyrics/get` (`title, artist, duration, album`) dan BetterLyrics `/getLyrics` (`s, a, d, al` → `{ttml}`) COCOK dengan kode musicverse. Tidak ada perubahan.
+- **Verifikasi parameter (dari dex Auralys)**: LyricsPlus `/v2/lyrics/get` (`title, artist, duration, album`) dan BetterLyrics `/getLyrics` (`s, a, d, al` → `{ttml}`) COCOK dengan kode aurely. Tidak ada perubahan.
 - Tes: 28 lolos (+7: vokal latar x2, normalizeIsrc, Binimum x4). Helper tes `withFetch` kini memisahkan panggilan Binimum (`calls` tanpa Binimum, `all` lengkap).
 - Versi `package.json` tetap 0.5.43 (tidak dinaikkan).
 
 ### Belum
 - **ISRC belum terisi di data nyata**: lagu dari playlist (`/api/spotifypl`) tidak punya ISRC, dan `dzId` Deezer tidak disimpan di `PlaylistTrack`. `fetchTrackIsrc` belum dipanggil dari mana pun. Langkah: simpan `dzId`/`isrc` saat lagu berasal dari Deezer, atau cari lewat judul+artis (satu panggilan ekstra, cache per lagu).
 - **Verifikasi ke server asli** (butuh internet): bentuk respons Binimum, TTML dari `lyricsUrl`, isi respons LyricsPlus (`metadata`, `translation`, `transliteration`). Lihat `docs/HANDOFF-lyrics-wordsync.md` 3.1.
-- **Terjemahan & romanisasi**: Auralys menerima `translation{lang,text}` dan `transliteration{lang,text,syllabus}` per baris dari LyricsPlus; parser musicverse belum membacanya. Terjemahan lokal Auralys: Google, DeepL (kunci pengguna, `DeepL-Auth-Key`), OpenRouter/LLM, Custom. Romanisasi di perangkat: kana→romaji, Hangul, Hindi, Sirilik.
+- **Terjemahan & romanisasi**: Auralys menerima `translation{lang,text}` dan `transliteration{lang,text,syllabus}` per baris dari LyricsPlus; parser aurely belum membacanya. Terjemahan lokal Auralys: Google, DeepL (kunci pengguna, `DeepL-Auth-Key`), OpenRouter/LLM, Custom. Romanisasi di perangkat: kana→romaji, Hangul, Hindi, Sirilik.
 - **KuGou** (LRC cadangan): pencarian `mobileservice.kugou.com/api/v3/search/song` (`data.info[]`: `hash, songname, singername, duration`) atau `lyrics.kugou.com/search` (`candidates[]`: `id, accesskey, song, singer, duration`), unduh `lyrics.kugou.com/download` (`{content}`). Bentuk `content` belum dicek.
 - **Paxsenix**: sengaja TIDAK dikerjakan. Auralys memakai token Bearer yang diambil dari situs web Apple Music (`AppleTokenManager`) untuk `amp-api.music.apple.com`; rapuh dan di wilayah abu-abu syarat layanan.
 - Web tidak memakai Binimum; proxy web tetap satu mirror LyricsPlus.
@@ -1709,7 +1709,7 @@ Files: index.html, src/index.css (bagian Splash), src/main.tsx
 
 Urutan animasi masuk aplikasi (hanya APK):
 1. Logo (4 batang) naik, seperti sebelumnya, tapi lebih besar (104 px).
-2. Nama "MusicVerse" muncul di bawah logo, huruf per huruf (naik + membesar sedikit, membal tipis).
+2. Nama "Aurely" muncul di bawah logo, huruf per huruf (naik + membesar sedikit, membal tipis).
 3. Logo + nama sebagai satu kesatuan membesar pelan (zoom 0.9 -> 1.32, ±2,6 dtk, melambat di akhir).
 4. Setelah aplikasi siap (minimal ±2,2 dtk sejak dibuka): splash zoom menembus ke depan sambil memudar, dan aplikasi masuk dari sedikit mengecil + transparan ke ukuran normal.
 
@@ -1740,7 +1740,7 @@ Catatan
 - Pencarian dimulai saat sisa <= 2 lagu; bila antrean native sudah kosong dan lagu terakhir selesai sebelum hasil datang, pemutaran berhenti seperti sebelumnya.
 - Cadangan dari Riwayat (`historySimilar`) tetap tidak ada di native.
 ## Teknis
-- Baru: `native/android/java/RadioExtras.java`. Diubah: `PlaybackService.java` (`setUpcoming` + info radio, `maybeFillRadio`, `onRadioFound`, `resetRadio`; `stopped` / `lastJsUpdateAt` jadi `volatile`), `MusicVerseNativePlugin.java` (`engineSetUpcoming` membaca `radio`), `useAudioPlayerController.ts`, `audioEngine.ts`, `musicVerseNative.ts` (`NativeRadioTail`), `package.json` (0.5.54).
+- Baru: `native/android/java/RadioExtras.java`. Diubah: `PlaybackService.java` (`setUpcoming` + info radio, `maybeFillRadio`, `onRadioFound`, `resetRadio`; `stopped` / `lastJsUpdateAt` jadi `volatile`), `AurelyNativePlugin.java` (`engineSetUpcoming` membaca `radio`), `useAudioPlayerController.ts`, `audioEngine.ts`, `aurelyNative.ts` (`NativeRadioTail`), `package.json` (0.5.54).
 - APK lama dengan JS baru: field `radio` diabaikan. APK baru dengan JS lama: tanpa `radio`, native tidak menambah apa pun.
 - **Perubahan native: perlu build APK baru.** Belum dibuild / diuji di perangkat; javac + Android tidak tersedia di sini. Sintaks TS dicek (transpile, tanpa error), Java hanya keseimbangan kurung (sama dengan berkas asli). Tidak ada tes baru untuk `PlaybackService` / `RadioExtras` (butuh Android).
 
@@ -1761,7 +1761,7 @@ Catatan
 - Bila ada lagu duplikat (id sudah di antrean), lagu sesudahnya bergeser satu indeks dari angka native; pemetaan memakai id, bukan indeks.
 - Tidak ada tes otomatis untuk jalur TS (proyek belum punya kerangka tes); `extrasToAppend` diuji manual (cocok, indeks salah, loncat, duplikat, kosong) lewat transpile + stub.
 ## Teknis
-- Baru: `src/native/radioExtras.ts`. Diubah: `useAudioPlayerController.ts`, `AutoRadioSync.tsx`, `musicVerseNative.ts` (`NativeRadioExtra`, 2 metode), `MusicVerseNativePlugin.java` (2 metode), `package.json` (0.5.55).
+- Baru: `src/native/radioExtras.ts`. Diubah: `useAudioPlayerController.ts`, `AutoRadioSync.tsx`, `aurelyNative.ts` (`NativeRadioExtra`, 2 metode), `AurelyNativePlugin.java` (2 metode), `package.json` (0.5.55).
 - **Perlu build APK baru** (metode plugin baru). APK lama dengan JS baru: `radioExtrasRead` UNIMPLEMENTED -> daftar kosong, perilaku lama. Belum dibuild / diuji di perangkat; sintaks TS dicek (transpile), Java hanya keseimbangan kurung.
 
 # 0.5.42 (UI) — Tombol utama playlist ikut keadaan pemutar
@@ -1819,7 +1819,7 @@ Catatan
 - **Normalisasi volume ikut pindah ke native**: JS kini mengirim normalisasi terpisah dari volume utama (`engineSetNorm`), dan tiap lagu yang diserahkan ke native membawa `norm` (dihitung dari `loudnessDb`, `normGainFor`). Saat native pindah lagu sendiri (maju, mundur, riwayat), ia mengganti redaman sesuai lagu itu. APK lama tanpa `engineSetNorm`: JS otomatis menggabungkannya ke volume seperti dulu.
 - **Retry stream error**: lompat ke lagu berikutnya saat JS beku sudah ada di native (`onPlayerError` -> `chainAdvance`). Mengambil link BARU untuk lagu yang rusak tetap butuh JS (resolver YouTube).
 - **Belum dipindah ke native**: pencarian radio + resolve audio YouTube (port besar), simpan posisi/lagu aktif saat activity dihancurkan (butuh JS mengadopsi pemutaran native yang masih jalan), riwayat putar, daftar Android Auto. Lirik hanya tampilan, tidak perlu native.
-- Diubah: `PlaybackService.java`, `MusicVerseNativePlugin.java`, `native/musicVerseNative.ts`, `context/SleepTimerContext.tsx`, `hooks/useAudioPlayerController.ts`, `components/player/AutoRadioSync.tsx`. **Perlu build APK baru.** Hanya dicek sintaks (javac) dan tipe TS yang disentuh; belum diuji di perangkat.
+- Diubah: `PlaybackService.java`, `AurelyNativePlugin.java`, `native/aurelyNative.ts`, `context/SleepTimerContext.tsx`, `hooks/useAudioPlayerController.ts`, `components/player/AutoRadioSync.tsx`. **Perlu build APK baru.** Hanya dicek sintaks (javac) dan tipe TS yang disentuh; belum diuji di perangkat.
 
 
 
@@ -1828,7 +1828,7 @@ Catatan
 <!-- sumber: CHANGES-0.5.40.md -->
 
 # 0.5.40 — Kecepatan putar
-- Menu lagu yang sedang diputar (mini player, pemutar penuh, antrean) punya **Kecepatan putar**: 0,75x, 0,9x, normal, 1,1x, 1,25x, 1,5x, 2x. Nada suara tetap (pitch dipertahankan). Pilihan tersimpan (`musicverse:speed:v1`) dan berlaku untuk semua lagu.
+- Menu lagu yang sedang diputar (mini player, pemutar penuh, antrean) punya **Kecepatan putar**: 0,75x, 0,9x, normal, 1,1x, 1,25x, 1,5x, 2x. Nada suara tetap (pitch dipertahankan). Pilihan tersimpan (`aurely:speed:v1`) dan berlaku untuk semua lagu.
 - Web: `playbackRate` + `defaultPlaybackRate` + `preservesPitch` di setiap elemen audio (default ikut diisi karena `load()` mengembalikan rate).
 - APK: bridge baru `engineSetSpeed` -> `PlaybackService.engineSetSpeed` memakai `PlaybackParameters(speed, 1f)` pada pemutar aktif, cadangan, dan yang baru dibuat. Jam tiruan JS (`getLiveTime`) ikut dikali kecepatan agar sorotan lirik tidak meleset.
 - File baru: `services/playbackSpeed.ts`, `components/player/SpeedSheet.tsx`.
@@ -1841,7 +1841,7 @@ Catatan
 
 <!-- sumber: CHANGES-0.5.39.8.md -->
 
-# 🎵 MusicVerse 0.5.39.8
+# 🎵 Aurely 0.5.39.8
 
 > Rilis gabungan **0.5.39 → 0.5.46** (termasuk perbaikan 0.5.39.5 sampai 0.5.39.8), dibangun di atas 0.5.38.5 (tutorial di dalam aplikasi). Pemutar lebih personal, lebih pintar, dan kini ikut ke layar utama serta dashboard mobil.
 
@@ -1914,7 +1914,7 @@ Widget **4×1** (bisa diperlebar) yang menampilkan:
 
 ## 🚗 Android Auto
 
-MusicVerse kini muncul sebagai aplikasi media di mobil.
+Aurely kini muncul sebagai aplikasi media di mobil.
 
 **Telusur**
 - 🕘 **Baru diputar**: Riwayat, 40 lagu terbaru tanpa duplikat
@@ -1951,7 +1951,7 @@ Bila proses aplikasi sudah mati (widget tampil "siap"), tombol **Putar** di widg
 
 **Android Auto**
 - APK yang dipasang manual (bukan dari Play Store) **tidak muncul** sampai kamu aktifkan: Pengaturan Android Auto → ketuk "Versi" 10× → menu ⋮ → Pengaturan pengembang → **Sumber tidak dikenal**.
-- Memutar dari mobil saat aplikasi belum berjalan: Android 10+ sering menolak membuka layar dari latar belakang. Bila gagal, Auto menampilkan "Buka MusicVerse di ponsel, lalu coba lagi." Buka aplikasi sekali di ponsel, lalu semuanya normal. Telusur tetap jalan.
+- Memutar dari mobil saat aplikasi belum berjalan: Android 10+ sering menolak membuka layar dari latar belakang. Bila gagal, Auto menampilkan "Buka Aurely di ponsel, lalu coba lagi." Buka aplikasi sekali di ponsel, lalu semuanya normal. Telusur tetap jalan.
 - Daftar telusur belum punya sampul (sampul lagu yang sedang diputar tetap tampil).
 - Telusur baru mencakup Baru diputar dan Antrean. Suka, playlist sendiri, dan Unduhan belum ada. Antrean mengikuti urutan antrean, bukan acak (shuffle).
 - Pencarian suara tidak menemukan judul yang belum pernah diputar dan bukan nama artis. Tanpa hasil, tidak ada pesan di mobil.
@@ -1976,13 +1976,13 @@ Bila proses aplikasi sudah mati (widget tampil "siap"), tombol **Putar** di widg
 - `native/android/AndroidManifest.additions.xml` hanya contoh rujukan, bukan bagian build.
 
 **File baru**
-- Java: `MusicVerseWidget`, `MediaSessionHolder`, `AutoBridge`, `AutoBrowserService`
+- Java: `AurelyWidget`, `MediaSessionHolder`, `AutoBridge`, `AutoBrowserService`
 - Res: `layout/widget_player.xml`, `drawable/widget_bg.xml`, `drawable/widget_play_bg.xml`, `xml/widget_player_info.xml`, `xml/automotive_app_desc.xml`
 - JS: `components/player/AutoSync.tsx`, `AutoRadioSync.tsx`, `SpeedSheet.tsx`, `VolumeNormSync.tsx`, `pages/RecapPage.tsx`, `services/playbackSpeed.ts`, `radio.ts`, `volumeNorm.ts`, `utils/recap.ts`, `shareCard.ts`
 
 **File diubah**
-- Native: `PlaybackService.java` (sesi lewat `MediaSessionHolder`, widget, jaring pengaman Putar/Jeda, aksi `PLAY_FROM_MEDIA_ID` / `PLAY_FROM_SEARCH`, `engineSetSpeed`), `MusicVerseNativePlugin.java` (`setAutoBrowse`, `consumeAutoRequest`, event `autoRequest`, `engineSetSpeed`, `shareFile` dengan `mimeType`), `res/xml/update_file_paths.xml` (folder `share/`)
-- JS: `App.tsx`, `musicVerseNative.ts`, `audioEngine.ts` (`resume`), `useAudioPlayerController.ts` (`togglePlayPause`), `FullPlayer.tsx`, `LyricsPanel.tsx`, `TrackMenuSheet.tsx`, `useCoverGlow.ts` (`resolveCoverGlow`), `HistoryPage.tsx`, `PlaybackSettingsPage.tsx`, `plugins/ytmusic.ts` / `registry.ts` / `types.ts`, `types/spotify.ts`, `artistApi.ts` (`fetchArtistRadio`), `utils/playLog.ts`, `tailwind.config.js` (`accent` lewat `--mv-accent`)
+- Native: `PlaybackService.java` (sesi lewat `MediaSessionHolder`, widget, jaring pengaman Putar/Jeda, aksi `PLAY_FROM_MEDIA_ID` / `PLAY_FROM_SEARCH`, `engineSetSpeed`), `AurelyNativePlugin.java` (`setAutoBrowse`, `consumeAutoRequest`, event `autoRequest`, `engineSetSpeed`, `shareFile` dengan `mimeType`), `res/xml/update_file_paths.xml` (folder `share/`)
+- JS: `App.tsx`, `aurelyNative.ts`, `audioEngine.ts` (`resume`), `useAudioPlayerController.ts` (`togglePlayPause`), `FullPlayer.tsx`, `LyricsPanel.tsx`, `TrackMenuSheet.tsx`, `useCoverGlow.ts` (`resolveCoverGlow`), `HistoryPage.tsx`, `PlaybackSettingsPage.tsx`, `plugins/ytmusic.ts` / `registry.ts` / `types.ts`, `types/spotify.ts`, `artistApi.ts` (`fetchArtistRadio`), `utils/playLog.ts`, `tailwind.config.js` (`accent` lewat `--mv-accent`)
 - `scripts/setup-android.mjs`, `package.json` (`version` 0.5.39, `appVersion` 0.5.39.8)
 
 **Catatan versi**: catatan per versi 0.5.39 sampai 0.5.43 masih ada sebagai `CHANGES-0.5.39.md` sampai `CHANGES-0.5.43.md`; 0.5.44 dan 0.5.45 kini ada di `CHANGES-0.5.46.md`; berkas ini menggabungkannya bersama 0.5.46.
@@ -2272,10 +2272,10 @@ Bila proses aplikasi sudah mati (widget tampil "siap"), tombol **Putar** di widg
 
 <!-- sumber: CHANGES-0.5.20.md -->
 
-# 0.5.20 — Folder "Lokal" di Unduhan: semua audio di HP, terpisah dari unduhan MusicVerse
+# 0.5.20 — Folder "Lokal" di Unduhan: semua audio di HP, terpisah dari unduhan Aurely
 ## Folder Lokal
-- Tab Unduhan sekarang punya folder **Lokal** yang selalu paling atas (di atas semua playlist dan "Lagu satuan"). Isinya semua audio di HP, KECUALI milik MusicVerse sendiri supaya tidak tercampur: unduhan di `Android/data/<paket>/files/download`, salinan di `Music/MusicVerse/`, dan berkas yang pemiliknya aplikasi ini.
-- Folder ini tidak bisa dihapus: tidak ada tombol hapus, hanya tombol pindai ulang. Lagu di dalamnya juga tidak punya aksi hapus/unduh (berkasnya bukan milik MusicVerse; aplikasi hanya MEMBACA, tidak mengubah atau menghapus apa pun).
+- Tab Unduhan sekarang punya folder **Lokal** yang selalu paling atas (di atas semua playlist dan "Lagu satuan"). Isinya semua audio di HP, KECUALI milik Aurely sendiri supaya tidak tercampur: unduhan di `Android/data/<paket>/files/download`, salinan di `Music/Aurely/`, dan berkas yang pemiliknya aplikasi ini.
+- Folder ini tidak bisa dihapus: tidak ada tombol hapus, hanya tombol pindai ulang. Lagu di dalamnya juga tidak punya aksi hapus/unduh (berkasnya bukan milik Aurely; aplikasi hanya MEMBACA, tidak mengubah atau menghapus apa pun).
 - Nada dering, nada notifikasi, dan alarm tidak dihitung. Audio lain (termasuk rekaman dan pesan suara) ikut tampil.
 - Diurutkan A-Z menurut judul. Default tertutup; dibuka bertahap 100 lagu sekali tampil (daftar bisa ribuan). Sampul diambil dari tag lagu / thumbnail sistem, disimpan di cache aplikasi.
 - Ketuk memutar langsung dari berkasnya (tanpa internet, tanpa proxy, tanpa pencarian YouTube); tahan lama membuka menu lagu (antrean, tambah ke playlist). Seluruh daftar Lokal menjadi antrean saat satu lagu diputar.
@@ -2284,7 +2284,7 @@ Bila proses aplikasi sudah mati (widget tampil "siap"), tombol **Putar** di widg
 - Dialog izin muncul otomatis SEKALI saat Unduhan pertama kali dibuka. Bila ditolak, folder Lokal menampilkan tombol "Izinkan akses"; bila ditolak permanen, tombolnya menjadi "Buka pengaturan".
 - Dipindai saat Unduhan dibuka dan saat aplikasi kembali aktif (paling cepat tiap 5 dtk), jadi lagu baru dan perubahan izin langsung terbaca.
 ## Detail teknis
-- Native: `LocalAudioScanner.java` (kueri MediaStore + sampul), metode baru di `MusicVerseNativePlugin.java`: `localAudioPermission`, `requestLocalAudioPermission`, `scanLocalAudio`, `localAudioCover`, `openAppSettings`.
+- Native: `LocalAudioScanner.java` (kueri MediaStore + sampul), metode baru di `AurelyNativePlugin.java`: `localAudioPermission`, `requestLocalAudioPermission`, `scanLocalAudio`, `localAudioCover`, `openAppSettings`.
 - JS: `src/native/localMusic.ts` (penyimpanan di memori + hook + pemutaran), `src/utils/localTrack.ts`, `src/components/library/LocalFolder.tsx`.
 - Lagu lokal memakai `url` = `local:<id MediaStore>` dan kunci `lc-<id>` (`trackKey`), sehingga tidak pernah tertukar dengan unduhan yang judulnya sama. `fetchPlaybackInfo` memutarnya lewat `content://media/external/audio/media/<id>` (sumber `local`), melewati pemeriksaan klip. `downloadTrack(s)` dan `useTrackAvailability` menganggapnya sudah ada.
 - Sampul: `cache/localcovers/<id>.jpg`; folder cache bisa dibersihkan sistem kapan saja dan dibuat ulang saat dibutuhkan.
@@ -2382,7 +2382,7 @@ Bila proses aplikasi sudah mati (widget tampil "siap"), tombol **Putar** di widg
 - Alamat app lama di web (`/search`, `/library`, `/settings`, `/my/:id`, dst.) dialihkan ke `/` (client: `SiteApp`, server: `vercel.json` redirects). Kode pemutar tidak ikut dimuat di web (`main.tsx` memakai import dinamis: APK -> `App`, peramban -> `site/SiteApp`).
 - Baru: Kebijakan Privasi dan Ketentuan Layanan. Satu sumber isi (`src/legal/content.ts`), tampil di web (`/privacy`, `/terms`) dan di APK (Pengaturan > Tentang > Kebijakan Privasi / Ketentuan Layanan, rute `/settings/privacy` dan `/settings/terms`).
 - Dihapus: banner `ApkPromo` (web tidak lagi memuat AppShell) dan `APK_ONLY_FEATURES`.
-- `config/apk.ts`: bila `VITE_GITHUB_REPO` kosong, memakai repo rilis bawaan yang sama dengan workflow (`zaxeonking/musicverse-releases`), jadi tombol unduh tidak pernah mati.
+- `config/apk.ts`: bila `VITE_GITHUB_REPO` kosong, memakai repo rilis bawaan yang sama dengan workflow (`zaxeonking/aurely-releases`), jadi tombol unduh tidak pernah mati.
 - Baru (opsional): `VITE_CONTACT_EMAIL` untuk email kontak di dokumen hukum; kosong = tautan Issues GitHub.
 - Hanya JS (OTA). Tidak ada perubahan native.
 - Saat isi dokumen hukum berubah, perbarui `LEGAL_UPDATED` di `src/config/site.ts`.
@@ -2498,7 +2498,7 @@ Perbaikan (JS saja, bisa OTA):
 - `scoreCandidate`: judul+artis sama-sama beda aksara -> skor x0,8 (hanya durasi yang nyaris sempurna yang masih lolos; selisih 1,5-5 dtk kini ditolak).
 - `resolveViaPluginsDetailed`: untuk kasus itu hanya 3 hasil teratas pencarian YouTube Music yang dipercaya (urutan relevansi YouTube paham alih aksara); hasil di bawahnya diabaikan.
 - Judul NON-Latin vs Latin dengan artis yang cocok tetap berjalan seperti sebelumnya (artis + durasi pas).
-Catatan: belum diuji dengan data YouTube sungguhan di lingkungan ini; bila masih salah ambil, kirim log "[MusicVerse] Plugin ytmusic: ... skor ...".
+Catatan: belum diuji dengan data YouTube sungguhan di lingkungan ini; bila masih salah ambil, kirim log "[Aurely] Plugin ytmusic: ... skor ...".
 
 
 
@@ -2527,7 +2527,7 @@ Catatan: belum diuji dengan data YouTube sungguhan di lingkungan ini; bila masih
 
 <!-- sumber: CHANGES-0.5.4.md -->
 
-# MusicVerse v0.5.4
+# Aurely v0.5.4
 
 ## Perbaikan
 - Memperbaiki pergantian lagu otomatis saat aplikasi berada di background.
@@ -2559,7 +2559,7 @@ Catatan: belum diuji dengan data YouTube sungguhan di lingkungan ini; bila masih
 
 # 0.5.2 — Sampah APK pembaruan dibersihkan otomatis
 
-- Tiap aplikasi dibuka, berkas `musicverse-update.apk` beserta entri unduhan sistem dihapus bila versinya sudah terpasang (atau berkas rusak/sisa). Unduhan yang sedang berjalan dan pembaruan yang belum dipasang tidak disentuh.
+- Tiap aplikasi dibuka, berkas `aurely-update.apk` beserta entri unduhan sistem dihapus bila versinya sudah terpasang (atau berkas rusak/sisa). Unduhan yang sedang berjalan dan pembaruan yang belum dipasang tidak disentuh.
 - Perubahan native: butuh APK baru (OTA tidak cukup).
 - `apk.yml`: push ke `main`/`master` selalu membuild APK. Bila release `v<versi>` sudah ada, APK lama di tag yang sama diganti dengan APK baru (tag/rilis tidak dibuat ulang). Opsi `force` dihapus. Naikkan `version` hanya bila ingin tag baru.
 
@@ -2613,7 +2613,7 @@ Cukup push source ke GitHub. Perubahan tampilan sampai ke HP sendiri.
 ## Berkas
 Baru: `.github/workflows/ota.yml`, `scripts/make-ota.mjs`, `scripts/native-hash.mjs`, `src/native/liveUpdate.ts`.
 Diubah: `package.json` (+`@capgo/capacitor-updater`), `capacitor.config.ts`, `vite.config.ts` (`__BUILD_TIME__`, `mv-build.json`),
-`scripts/setup-android.mjs`, `MusicVerseNativePlugin.java` (+`nativeHash`), `musicVerseNative.ts`, `main.tsx`, `vite-env.d.ts`, README.
+`scripts/setup-android.mjs`, `AurelyNativePlugin.java` (+`nativeHash`), `aurelyNative.ts`, `main.tsx`, `vite-env.d.ts`, README.
 
 ## Perlu APK baru SEKALI
 Pluginnya native, jadi build APK 0.4.34 (tag `v0.4.34`). Sesudah itu perubahan web ikut otomatis.
@@ -2621,7 +2621,7 @@ Pluginnya native, jadi build APK 0.4.34 (tag `v0.4.34`). Sesudah itu perubahan w
 ## Belum diuji (jujur)
 Tidak ada jaringan di lingkungan saya: `npm install` plugin, build Gradle, dan alur unduh-pakai di HP BELUM dijalankan. API plugin
 (`download`/`next`/`list`/`current`/`delete`/`notifyAppReady`) ditulis dari dokumentasi `@capgo/capacitor-updater` v8 dan diketik
-longgar agar build tidak pecah; bila versi ^8 tidak ada di npm, ubah versinya di package.json. Cek log `[MusicVerse] Pembaruan tampilan`.
+longgar agar build tidak pecah; bila versi ^8 tidak ada di npm, ubah versinya di package.json. Cek log `[Aurely] Pembaruan tampilan`.
 
 
 
@@ -2877,7 +2877,7 @@ Dua penyebab NYATA ditemukan dengan membaca kode (belum dijalankan di perangkat)
 
 Termasuk semua perbaikan 0.4.21 dan 0.4.22. Perlu build ulang APK (ada perubahan Java). Java belum dikompilasi di sini.
 
-Bila MASIH berulang: kirim log yang memuat `[MusicVerse] lagu selesai #...` (menunjukkan ulang=..., berikutnya=...).
+Bila MASIH berulang: kirim log yang memuat `[Aurely] lagu selesai #...` (menunjukkan ulang=..., berikutnya=...).
 
 
 
@@ -2892,7 +2892,7 @@ Kandidat penyebab baru: galat/macet di UJUNG lagu memicu "muat ulang lagu yang s
 - Penghitung percobaan ulang tidak lagi direset oleh event `playing`; ada batas total per lagu (6x) sehingga tidak bisa berputar selamanya.
 - Java `handleStall`: macet <4 dtk dari ujung = lagu selesai (rantai/`ended`), tidak membuka ulang sumber.
 - Termasuk semua perbaikan 0.4.21. Java belum dikompilasi/diuji di perangkat.
-Bila masih berulang: kirim logcat/console yang memuat `[MusicVerse]` (mis. "lagu selesai #..", "Audio putus", "Galat ... di ujung lagu").
+Bila masih berulang: kirim logcat/console yang memuat `[Aurely]` (mis. "lagu selesai #..", "Audio putus", "Galat ... di ujung lagu").
 
 
 
@@ -2914,7 +2914,7 @@ Akar masalah ada di Java (rantai lagu native, `PlaybackService.java`), bukan di 
 4. **Pemulih gangguan** tidak lagi memutar ulang lagu dari awal bila lagu sudah selesai (`STATE_ENDED`).
 
 Catatan: Java belum pernah dikompilasi/diuji di perangkat dari sisi saya. Bila masih berulang, kirim log
-`[MusicVerse] lagu selesai #...` dari logcat.
+`[Aurely] lagu selesai #...` dari logcat.
 
 
 
@@ -2935,7 +2935,7 @@ Lagu tidak pindah ke lagu berikutnya dan terus berulang, padahal mode ulang mati
   rantai, JS tidak pernah tahu, state tidak berubah, daftar tidak dikirim ulang, dan loop berlanjut selamanya.
 
 ## Yang TIDAK bisa dipastikan
-Kenapa native mengulang lagu yang sama ada di sisi Java (`PlaybackService.java`, `MusicVerseNativePlugin.java`), dan folder `native/`
+Kenapa native mengulang lagu yang sama ada di sisi Java (`PlaybackService.java`, `AurelyNativePlugin.java`), dan folder `native/`
 tidak ikut terbaca (zip 0.4.19 yang sampai terpotong di tengah). Jadi akar masalahnya belum terkonfirmasi; patch ini adalah pengaman,
 bukan perbaikan akar.
 
@@ -2945,8 +2945,8 @@ bukan perbaikan akar.
 - `useAudioPlayerController.ts`: pada `loop`, rantai native dimatikan selama sesi (`setUpcoming(..., [])` + penanda), lalu JS melanjutkan
   persis seperti alur `ended` (lagu berikutnya; bila antrean habis: putar ulang antrean atau berhenti). Efek `setUpcoming` tidak
   mengirim daftar lagi sesudah itu, jadi perilaku kembali seperti 0.4.17 sampai app dibuka ulang.
-- Log diagnostik ringan: `[MusicVerse] lagu selesai #i dari n: ulang=..., berikutnya=..., rantaiNative=...` dan
-  `[MusicVerse] rantai native pindah ke lagu #i`; plus peringatan `Rantai native mengulang lagu #i ...` saat pengaman bekerja.
+- Log diagnostik ringan: `[Aurely] lagu selesai #i dari n: ulang=..., berikutnya=..., rantaiNative=...` dan
+  `[Aurely] rantai native pindah ke lagu #i`; plus peringatan `Rantai native mengulang lagu #i ...` saat pengaman bekerja.
 
 ## Diuji / belum
 - Node (7 kasus) untuk `judgeNativeAdvance` + simulasi reducer: rantai normal 1,2,3 diterima; 1,1,... terdeteksi loop pada pengulangan
@@ -2964,7 +2964,7 @@ Hanya TypeScript; build ulang APK seperti biasa.
 
 <!-- sumber: CHANGES-0.4.19.md -->
 
-# MusicVerse 0.4.19 — menu kecil (tahan lama) selalu paling depan
+# Aurely 0.4.19 — menu kecil (tahan lama) selalu paling depan
 
 ## Laporan
 Menu kecil yang muncul saat menahan lama harus paling depan dan tidak boleh tertutup.
@@ -2997,7 +2997,7 @@ Hanya TypeScript; build ulang APK seperti biasa.
 
 <!-- sumber: CHANGES-0.4.18.md -->
 
-# MusicVerse 0.4.18 — pemutaran latar belakang tidak putus setelah 2-3 lagu
+# Aurely 0.4.18 — pemutaran latar belakang tidak putus setelah 2-3 lagu
 
 ## Gejala
 Layar mati / app di latar belakang: lagu jalan 2-3 lagu lalu berhenti, dan Putar di notifikasi tidak bisa menghidupkannya lagi.
@@ -3024,9 +3024,9 @@ Layar mati / app di latar belakang: lagu jalan 2-3 lagu lalu berhenti, dan Putar
 - Pembaruan notifikasi dari native tidak dihitung sebagai detak JS (supaya deteksi JS beku tidak keliru).
 
 ## Berkas
-`PlaybackService.java` (rantai, tombol, watchdog), `MusicVerseNativePlugin.java` (`engineSetUpcoming`), `audioEngine.ts`
+`PlaybackService.java` (rantai, tombol, watchdog), `AurelyNativePlugin.java` (`engineSetUpcoming`), `audioEngine.ts`
 (`setUpcoming`, event `advanced` berindeks), `useAudioPlayerController.ts` (resolve lagu di depan, penanganan `advanced`),
-`musicVerseNative.ts`.
+`aurelyNative.ts`.
 
 ## Batas / belum diuji
 - **Java belum dikompilasi dan belum diuji di perangkat** (Media3 / `javac` tidak ada di lingkungan ini); kurung/kawat diperiksa dan
@@ -3048,7 +3048,7 @@ Layar mati / app di latar belakang: lagu jalan 2-3 lagu lalu berhenti, dan Putar
 
 <!-- sumber: CHANGES-0.4.17.md -->
 
-# MusicVerse 0.4.17 — tahan lama di semua lagu, menu menyesuaikan kondisi dan tempat
+# Aurely 0.4.17 — tahan lama di semua lagu, menu menyesuaikan kondisi dan tempat
 
 ## Apa
 Sistem menu tahan lama (`useLongPress` + `TrackMenuContext`) sudah ada di 0.4.16 untuk daftar playlist, Unduhan, Baru diputar,
@@ -3100,7 +3100,7 @@ Hanya TypeScript; build ulang APK seperti biasa.
 
 <!-- sumber: CHANGES-0.4.16.md -->
 
-# MusicVerse 0.4.16 — playlist Spotify tidak otomatis tersimpan, salin/pindah lagu antar playlist, pengaturan Playlist
+# Aurely 0.4.16 — playlist Spotify tidak otomatis tersimpan, salin/pindah lagu antar playlist, pengaturan Playlist
 
 ## 1. Playlist Spotify yang dibuka tidak lagi masuk daftar otomatis
 - Dulu setiap playlist Spotify yang berhasil dimuat langsung muncul di tab Playlist sebagai "Tersimpan" (Koleksi). Sekarang tidak:
@@ -3125,7 +3125,7 @@ Hanya TypeScript; build ulang APK seperti biasa.
 - **Tambah otomatis saat playlist dibuka** (bawaan: mati): bila dinyalakan, playlist Spotify yang berhasil dimuat langsung dibuat
   sebagai playlist (playlist yang cuma dipulihkan dari penyimpanan tidak diproses).
 - **Tanya dulu sebelum memindahkan lagu** (bawaan: nyala).
-- Disimpan di `musicverse:playlist-prefs:v1` (ikut Cadangan karena berawalan `musicverse:`).
+- Disimpan di `aurely:playlist-prefs:v1` (ikut Cadangan karena berawalan `aurely:`).
 
 ## Diuji / belum
 - Diuji di Node (18 kasus): `transferTracks` salin, pindah, pindah semua, duplikat, tujuan penuh, playlist sama / tidak ada / ID lagu
@@ -3142,7 +3142,7 @@ Hanya TypeScript; build ulang APK seperti biasa.
 
 <!-- sumber: CHANGES-0.4.15.md -->
 
-# MusicVerse 0.4.15 — perbaikan sheet "Cari manual"
+# Aurely 0.4.15 — perbaikan sheet "Cari manual"
 
 Laporan: ketuk "Cari manual" hanya menggelapkan layar, daftar hasil tidak tampil.
 
@@ -3163,7 +3163,7 @@ Hanya TypeScript; build ulang APK seperti biasa.
 
 <!-- sumber: CHANGES-0.4.14.md -->
 
-# MusicVerse 0.4.14 — "Cari manual" dan cadangan pihak ketiga (opsional)
+# Aurely 0.4.14 — "Cari manual" dan cadangan pihak ketiga (opsional)
 
 Untuk lagu yang tidak ketemu otomatis (mis. "Audio yang ditemukan di YouTube tidak sesuai dengan lagunya").
 
@@ -3212,10 +3212,10 @@ Untuk lagu yang tidak ketemu otomatis (mis. "Audio yang ditemukan di YouTube tid
 
 <!-- sumber: CHANGES-0.4.13.md -->
 
-# MusicVerse 0.4.13 — saran pencarian dari iTunes + MusicBrainz
+# Aurely 0.4.13 — saran pencarian dari iTunes + MusicBrainz
 
-## Peta plugin StreamBeats (bloomfactory) terhadap MusicVerse
-| Plugin StreamBeats | Status di MusicVerse |
+## Peta plugin StreamBeats (bloomfactory) terhadap Aurely
+| Plugin StreamBeats | Status di Aurely |
 | --- | --- |
 | `ytmusic` (v5) | Sudah ada (`plugins/ytmusic.ts`) |
 | `ytvideo` (v4) | Sudah ada (`plugins/ytvideo.ts`) |
@@ -3267,7 +3267,7 @@ bentuk URL dan header, pembatalan. `tsc`: tidak ada galat baru dibanding 0.4.12.
 
 <!-- sumber: CHANGES-0.4.12.md -->
 
-# MusicVerse 0.4.12 — lagu tidak lagi berhenti di tengah, geser lancar, unduhan tidak macet di "Menyiapkan"
+# Aurely 0.4.12 — lagu tidak lagi berhenti di tengah, geser lancar, unduhan tidak macet di "Menyiapkan"
 
 ## Masalah
 1. Lagu jalan beberapa detik lalu berhenti di "memuat"; digeser maju/mundur spinner tidak selesai (StreamBeats mulus).
@@ -3315,7 +3315,7 @@ perbarui konstanta `VISIONOS` (cocokkan dengan `visionos` di yt-dlp `_base.py`).
 
 <!-- sumber: CHANGES-0.4.11.md -->
 
-# MusicVerse 0.4.11 — putar otomatis setelah gangguan, di native (ala StreamBeats)
+# Aurely 0.4.11 — putar otomatis setelah gangguan, di native (ala StreamBeats)
 
 ## Masalah
 Musik berhenti karena panggilan / app lain, lalu **tidak lanjut sendiri bila gangguannya lama**. Penyebabnya: putar-ulang
@@ -3367,7 +3367,7 @@ callback tidak ganda. TypeScript lolos `tsc` untuk file yang disentuh. **BELUM d
 
 <!-- sumber: CHANGES-0.4.10.md -->
 
-# MusicVerse 0.4.10 — pemulihan buffering macet + saklar mode langsung
+# Aurely 0.4.10 — pemulihan buffering macet + saklar mode langsung
 
 ## Masalah
 Di tengah lagu kadang "Buffering…", lalu digeser dan spinner tidak pernah selesai.
@@ -3395,7 +3395,7 @@ Di tengah lagu kadang "Buffering…", lalu digeser dan spinner tidak pernah sele
 
 <!-- sumber: CHANGES-0.4.9.md -->
 
-# MusicVerse 0.4.9 — pencarian judul hybrid (Spotify langsung + pihak ketiga berbarengan)
+# Aurely 0.4.9 — pencarian judul hybrid (Spotify langsung + pihak ketiga berbarengan)
 
 ## Apa
 - `searchTrackByTitle`: Spotify langsung dan nexadev dijalankan BERSAMAAN; hasil pertama yang berhasil dipakai, yang lain
@@ -3415,7 +3415,7 @@ Di tengah lagu kadang "Buffering…", lalu digeser dan spinner tidak pernah sele
 
 <!-- sumber: CHANGES-0.4.8.md -->
 
-# MusicVerse 0.4.8 — tanpa nexadev untuk info lagu & pencarian judul, lirik hybrid lebih lengkap, saran pencarian
+# Aurely 0.4.8 — tanpa nexadev untuk info lagu & pencarian judul, lirik hybrid lebih lengkap, saran pencarian
 
 ## Apa
 1. **Info satu lagu (tautan Spotify) dan pencarian judul tidak lagi lewat nexadev.** `spotifyImporter.ts` mendapat
@@ -3424,7 +3424,7 @@ Di tengah lagu kadang "Buffering…", lalu digeser dan spinner tidak pernah sele
    pasti sama bila diulang (400/403/404 di semua jalur, hasil pencarian kosong) tidak diulang, langsung ke cadangan,
    supaya pencarian saat mengetik tidak menunggu belasan detik. Pembatalan menghentikan retry.
 2. **Lirik hybrid, urutan lebih adil soal kelengkapan.** Plugin lirik StreamBeats (`lrcnet`) ternyata hanya membungkus
-   LRCLIB, sedangkan MusicVerse sudah menggabungkan LRCLIB + NetEase + lyrics.ovh. Yang ditambah: penalti kelengkapan di
+   LRCLIB, sedangkan Aurely sudah menggabungkan LRCLIB + NetEase + lyrics.ovh. Yang ditambah: penalti kelengkapan di
    `rankCandidates` — versi yang barisnya < 60% (penalti 25) / < 80% (penalti 10) dari versi terpanjang sumber lain kalah,
    walau bertanda waktu; jadi lirik yang cuma satu-dua bait tidak lagi menang hanya karena punya timestamp.
    Sumber seimbang tetap urut LRCLIB > NetEase.
@@ -3453,7 +3453,7 @@ Di tengah lagu kadang "Buffering…", lalu digeser dan spinner tidak pernah sele
 
 <!-- sumber: CHANGES-0.4.7.md -->
 
-# MusicVerse 0.4.7 — impor Spotify: jalur partner (pathfinder) ala StreamBeats
+# Aurely 0.4.7 — impor Spotify: jalur partner (pathfinder) ala StreamBeats
 
 ## Apa
 Importer langsung (0.4.6) sekarang juga memakai API partner Spotify, seperti plugin `spotify-importer` StreamBeats,
@@ -3484,7 +3484,7 @@ Lalu, bila importer gagal total: retry sampai 5x, baru nexadev (tidak berubah da
 
 <!-- sumber: CHANGES-0.4.6.md -->
 
-# MusicVerse 0.4.6 — impor Spotify langsung (nexadev jadi cadangan)
+# Aurely 0.4.6 — impor Spotify langsung (nexadev jadi cadangan)
 
 ## Apa
 Impor playlist Spotify sekarang lewat importer langsung ke Spotify (port TypeScript dari plugin `spotify-importer`
@@ -3516,7 +3516,7 @@ StreamBeats/bloom-factory), bukan lagi `api.nexadev.my.id`. nexadev hanya dipaka
 
 <!-- sumber: CHANGES-0.4.5.md -->
 
-# MusicVerse 0.4.5 — sumber audio sama seperti StreamBeats (tanpa API pihak ketiga)
+# Aurely 0.4.5 — sumber audio sama seperti StreamBeats (tanpa API pihak ketiga)
 
 ## Apa
 Audio untuk memutar dan mengunduh sekarang HANYA berasal dari plugin yang langsung ke YouTube, seperti StreamBeats
@@ -3556,7 +3556,7 @@ cadangan `/api/spotify` tidak lagi dipakai untuk audio.
 
 <!-- sumber: CHANGES-0.4.4.md -->
 
-# MusicVerse 0.4.4 — antrean unduhan native (tahap 1)
+# Aurely 0.4.4 — antrean unduhan native (tahap 1)
 
 ## Apa
 Sebelumnya seluruh antrean unduhan hidup di JavaScript. Begitu aplikasi digeser dari recent apps, WebView mati dan lagu
@@ -3564,7 +3564,7 @@ yang sedang diunduh berhenti. Sekarang lagu yang URL-nya sudah di-resolve disera
 (`DownloadQueue.java`, padanan manajer Rust StreamBeats) yang bekerja tanpa WebView:
 
 - unduh (NativeDownloader, bisa disambung) -> cek isi -> verifikasi ukuran/durasi -> sampul -> tag -> ganti nama atomik ->
-  metadata -> salin ke Music/MusicVerse, semuanya di thread native;
+  metadata -> salin ke Music/Aurely, semuanya di thread native;
 - lagu yang sedang berjalan **dan 2 lagu di depannya** (`NATIVE_LOOKAHEAD`) tetap selesai walau app digeser; notifikasi
   progres dipegang native selama JS mati dan service tidak lagi mati saat app digeser selagi antrean bekerja;
 - antrean + hasil dicatat di `files/dlqueue.json`; saat app dibuka lagi `queueSync` memasukkan lagu yang selesai, dan
@@ -3581,10 +3581,10 @@ yang sedang diunduh berhenti. Sekarang lagu yang URL-nya sudah di-resolve disera
 
 ## Berkas
 - Baru: `DownloadQueue.java`.
-- `MusicVerseNativePlugin.java`: `queueAdd`, `queueCancel`, `queueRelease`, `queueSync`, `queueAck`, `queueConfigure`, event
+- `AurelyNativePlugin.java`: `queueAdd`, `queueCancel`, `queueRelease`, `queueSync`, `queueAck`, `queueConfigure`, event
   `queueResult`; pendengar antrean dilepas saat WebView hancur.
 - `DownloadService.java`: `onTaskRemoved` tidak lagi menghentikan service bila antrean native masih bekerja.
-- `musicVerseNative.ts`, `downloads.ts` (`submitToNative`, `prefetchAhead`, `releasePrefetched`, `syncNative`, dst.).
+- `aurelyNative.ts`, `downloads.ts` (`submitToNative`, `prefetchAhead`, `releasePrefetched`, `syncNative`, dst.).
 - Perbaikan build: `MediaExporter.java` baris 67 (`catch (RuntimeException e)`).
 
 ## Batas
@@ -3603,7 +3603,7 @@ yang sedang diunduh berhenti. Sekarang lagu yang URL-nya sudah di-resolve disera
 
 <!-- sumber: CHANGES-0.4.3.md -->
 
-# MusicVerse 0.4.3 — merapikan unduhan lama
+# Aurely 0.4.3 — merapikan unduhan lama
 
 ## Apa
 Unduhan sebelum 0.4.1 selalu bernama `.mp3` walau isinya M4A/WebM, dan tidak punya tag. Sekarang dirapikan sekali, di
@@ -3631,8 +3631,8 @@ Yang dilewati tidak dicoba lagi di sesi yang sama; dicoba lagi pada sesi berikut
 
 ## Berkas
 - `AudioFinalizer.java`: `upgradeInPlace`, `NotAudioException`, `NoSpaceException`, `Upgrade`.
-- `MusicVerseNativePlugin.java`: metode `upgradeDownload`.
-- `musicVerseNative.ts`, `offline.ts` (`tagged`, `replaceItem`, `UpgradeProgress`, adopsi ekstensi lain saat pemulihan),
+- `AurelyNativePlugin.java`: metode `upgradeDownload`.
+- `aurelyNative.ts`, `offline.ts` (`tagged`, `replaceItem`, `UpgradeProgress`, adopsi ekstensi lain saat pemulihan),
   `downloads.ts` (`upgradeOldDownloads`, `countUpgradable`, jadwal di `initDownloads`), `DownloadSettingsPage.tsx`.
 
 ## Pengujian
@@ -3647,7 +3647,7 @@ Yang dilewati tidak dicoba lagi di sesi yang sama; dicoba lagi pada sesi berikut
 ## Batas
 - Lagu yang sedang diputar saat dirapikan: pemutar yang sudah membuka berkasnya tetap lancar, tetapi lagu berikutnya yang
   sudah dimuat-di-muka dengan nama lama akan error sekali lalu diambil ulang lewat indeks (nama baru).
-- Salinan di Music/MusicVerse (bila pernah diekspor) tidak ditulis ulang.
+- Salinan di Music/Aurely (bila pernah diekspor) tidak ditulis ulang.
 - Antrean unduhan masih di JS.
 
 ## Perlu build ulang APK (ada perubahan Java). APK 0.4.1 tetap jalan; perapian baru aktif setelah APK 0.4.3 terpasang.
@@ -3658,7 +3658,7 @@ Yang dilewati tidak dicoba lagi di sesi yang sama; dicoba lagi pada sesi berikut
 
 <!-- sumber: CHANGES-0.4.2.md -->
 
-# MusicVerse 0.4.2 — pilihan kualitas unduhan
+# Aurely 0.4.2 — pilihan kualitas unduhan
 
 ## Apa
 Pengaturan > Unduhan > **Kualitas unduhan**: Tinggi (default) / Sedang (±128 kbps) / Hemat (±64 kbps). Padanan
@@ -3696,12 +3696,12 @@ React tidak terpasang di lingkungan uji), tidak ada galat tipe lain. UI belum di
 
 <!-- sumber: CHANGES-0.4.1.md -->
 
-# MusicVerse 0.4.1 — penyelesaian unduhan ala StreamBeats
+# Aurely 0.4.1 — penyelesaian unduhan ala StreamBeats
 
 ## Apa
 Pengunduh native (0.3.7) sudah meniru StreamBeats dalam hal `.part`, resume lewat Range, antrean tersimpan, dan jeda setelah
 restart. Yang belum: StreamBeats memeriksa ISI berkas, menyematkan tag + sampul ke dalamnya, dan memberi ekstensi yang benar.
-Sekarang MusicVerse juga:
+Sekarang Aurely juga:
 
 - **Cek isi berkas** (`AudioFinalizer.sniff`): wadah dikenali dari byte (M4A, MP3, AAC, OGG, FLAC, WebM, WAV). Halaman error
   HTML/JSON yang tersimpan sebagai "lagu" ditolak dan sumbernya dilewati (sama seperti ketidakcocokan durasi).
@@ -3713,14 +3713,14 @@ Sekarang MusicVerse juga:
   apa adanya, bukan dianggap gagal.
 - **Penyelesaian di native** (`finalizeDownload`): tag, ganti nama atomik `.part` -> nama akhir, lalu metadata (`download/meta`)
   ditulis native sebelum JS dipanggil kembali. Aplikasi yang mati di tengah jalan tidak meninggalkan lagu tanpa catatan.
-- **Salin ke folder Musik** (Pengaturan > Unduhan, default mati): salinan `Artis - Judul.ext` ke `Music/MusicVerse` lewat
+- **Salin ke folder Musik** (Pengaturan > Unduhan, default mati): salinan `Artis - Judul.ext` ke `Music/Aurely` lewat
   MediaStore (Android 10+) agar tampil di pemutar musik dan pengelola berkas lain. Saat dinyalakan, lagu yang sudah diunduh ikut
   disalin di latar belakang; yang sudah pernah disalin dilewati.
 
 ## Berkas
 - Baru: `AudioFinalizer.java` (murni Java), `MediaExporter.java`.
-- `MusicVerseNativePlugin.java`: `inspectDownload`, `finalizeDownload`, `exportDownload`.
-- `musicVerseNative.ts`, `offline.ts` (ekstensi + state `exportMusic`), `downloads.ts`, `DownloadSettingsPage.tsx`.
+- `AurelyNativePlugin.java`: `inspectDownload`, `finalizeDownload`, `exportDownload`.
+- `aurelyNative.ts`, `offline.ts` (ekstensi + state `exportMusic`), `downloads.ts`, `DownloadSettingsPage.tsx`.
 
 ## Pengujian
 `AudioFinalizer` diuji dengan berkas asli buatan ffmpeg: M4A moov-di-akhir, M4A faststart (moov di depan), M4A fragmented
@@ -3741,7 +3741,7 @@ terbaca, durasi sama, checksum audio hasil dekode identik dengan aslinya, dan se
 
 <!-- sumber: CHANGES-0.4.0.md -->
 
-# MusicVerse 0.4.0 — mesin audio ExoPlayer (Media3)
+# Aurely 0.4.0 — mesin audio ExoPlayer (Media3)
 
 ## Apa
 Lagu di APK sekarang diputar ExoPlayer di `PlaybackService`, bukan `<audio>` WebView. Padanan libmpv di StreamBeats:
@@ -3752,7 +3752,7 @@ Lagu di APK sekarang diputar ExoPlayer di `PlaybackService`, bukan `<audio>` Web
 
 ## Perubahan
 - PlaybackService.java: ExoPlayer, event -> JS, Equalizer Android (android.media.audiofx) dari 10 pita JS.
-- MusicVerseNativePlugin.java: engineLoad/Resume/Pause/Seek/Stop/SetVolume/SetEq + event `engineEvent`.
+- AurelyNativePlugin.java: engineLoad/Resume/Pause/Seek/Stop/SetVolume/SetEq + event `engineEvent`.
 - audioEngine.ts: jalur native (cermin posisi dari event), jatuh ke `<audio>` bila web atau APK lama.
 - setup-android.mjs: menambah `androidx.media3:media3-exoplayer:1.8.0` ke app/build.gradle.
 
@@ -3788,10 +3788,10 @@ Lagu di APK sekarang diputar ExoPlayer di `PlaybackService`, bukan `<audio>` Web
 
 <!-- sumber: CHANGES-0.3.8.md -->
 
-# MusicVerse 0.3.8 — lagu tidak lagi pause/play/retry di sinyal lemah
+# Aurely 0.3.8 — lagu tidak lagi pause/play/retry di sinyal lemah
 
 ## Penyebab
-StreamBeats memakai libmpv (buffer baca-depan besar + reconnect). MusicVerse memakai `<audio>` WebView lewat proxy lokal
+StreamBeats memakai libmpv (buffer baca-depan besar + reconnect). Aurely memakai `<audio>` WebView lewat proxy lokal
 yang mengambil 1 MB per potongan tanpa baca-depan, jadi sedikit hiccup jaringan langsung menjadi `waiting` -> pause/play
 -> muat ulang lagu (resolve ulang) -> retry beruntun. Preload lagu berikutnya juga berebut bandwidth.
 
@@ -3811,10 +3811,10 @@ yang mengambil 1 MB per potongan tanpa baca-depan, jadi sedikit hiccup jaringan 
 
 <!-- sumber: CHANGES-0.3.7.md -->
 
-# MusicVerse 0.3.7 — adopsi sistem StreamBeats
+# Aurely 0.3.7 — adopsi sistem StreamBeats
 
 ## Temuan
-1. APK yang terpasang (musicverse.apk) TIDAK berisi StreamProxy -> plugin YouTube tak bisa kirim User-Agent -> gagal -> jatuh ke API pihak ketiga. Wajib build ulang dari source ini.
+1. APK yang terpasang (aurely.apk) TIDAK berisi StreamProxy -> plugin YouTube tak bisa kirim User-Agent -> gagal -> jatuh ke API pihak ketiga. Wajib build ulang dari source ini.
 2. Unduhan SELALU melewati plugin (`strict` mode melewati plugin) -> selalu pihak ketiga.
 3. Budget plugin tetap 9 dtk -> di sinyal lemah selalu "gagal" -> pihak ketiga.
 4. Unduhan = Filesystem.downloadFile di WebView, tanpa Range; putus => .part dihapus, mulai dari 0; menyerah setelah ~40 dtk.
@@ -3823,7 +3823,7 @@ yang mengambil 1 MB per potongan tanpa baca-depan, jadi sedikit hiccup jaringan 
 ## Perubahan
 - NEW NetWatch.java, NativeDownloader.java (resume Range, .part + .meta, tunggu jaringan, validasi ukuran sumber)
 - StreamProxy.java: retry + sambung dari byte terakhir + tunggu jaringan
-- MusicVerseNativePlugin: downloadFile / cancelDownload / event downloadProgress
+- AurelyNativePlugin: downloadFile / cancelDownload / event downloadProgress
 - DownloadService.keepAlive()
 - registry.ts: budget & timeout adaptif, plugin ikut mode strict, directUrl/UA, proxyRemoteUrl, forgetResolved
 - spotifyApi.ts: plugin di unduhan; avoid 'plugin'; audio pihak ketiga ikut proxy

@@ -1,6 +1,6 @@
-# MusicVerse (situs web)
+# Aurely (situs web)
 
-Situs informasi MusicVerse: landing untuk mengunduh aplikasi Android native, Kebijakan Privasi (`/privacy`), dan Ketentuan Layanan (`/terms`).
+Situs informasi Aurely: landing untuk mengunduh aplikasi Android native, Kebijakan Privasi (`/privacy`), dan Ketentuan Layanan (`/terms`).
 React + Vite + TypeScript + Tailwind CSS. Tidak ada Capacitor, pemutar, atau kode APK di repo ini.
 
 ## Menjalankan
@@ -24,7 +24,7 @@ src/
 `VITE_GITHUB_REPO`, `VITE_CONTACT_EMAIL`, `VITE_DISTRIBUTION_PAUSED`.
 Server (Vercel, tanpa awalan VITE_), untuk halaman tautan bagikan `/p/<kode>` (`api/p.mjs`):
 - `SUPABASE_SHARE_URL`, `SUPABASE_SHARE_KEY`: tautan tanpa akun (kode `a...`).
-- `FIREBASE_API_KEY` (wajib untuk kode `u...`), `FIREBASE_PROJECT_ID` (bawaan `musicverse-app`): tautan akun di Firestore.
+- `FIREBASE_API_KEY` (wajib untuk kode `u...`), `FIREBASE_PROJECT_ID` (bawaan `aurely-id`): tautan akun di Firestore.
 
 ## Tautan bagikan `/p/<kode>` + poster pratinjau
 - `api/_share.mjs`: ambil data (Supabase untuk `a...`, Firestore untuk `u...`), dipakai bersama.
@@ -34,8 +34,8 @@ Server (Vercel, tanpa awalan VITE_), untuk halaman tautan bagikan `/p/<kode>` (`
 - `npm test`: tes tanpa jaringan untuk data + halaman (poster tidak ikut diuji).
 
 ## Tautan gabung Listen Together `/t/<kode>`
-- `api/t.mjs`: halaman kecil tanpa basis data dan tanpa env: menampilkan kode room (6 karakter, tanpa i/l/o/0/1), tombol "Buka di MusicVerse"
-  (`musicverse://t/<kode>`, di Chrome Android lewat `intent://`) dan cadangan unduh. Kode salah bentuk = 404. Rewrite `/t/:code` di `vercel.json`.
+- `api/t.mjs`: halaman kecil tanpa basis data dan tanpa env: menampilkan kode room (6 karakter, tanpa i/l/o/0/1), tombol "Buka di Aurely"
+  (`aurely://t/<kode>`, di Chrome Android lewat `intent://`) dan cadangan unduh. Kode salah bentuk = 404. Rewrite `/t/:code` di `vercel.json`.
 - `assetlinks.json` TIDAK berubah: App Links berlaku per host, jadi `/t/` ikut terverifikasi bersama `/p/` (intent-filter app memuat kedua jalur).
 - Tautan hanya membuka lembar Dengar bareng di app dengan kode terisi; bergabung tetap ketukan pengguna.
 
