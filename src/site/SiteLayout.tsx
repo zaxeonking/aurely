@@ -131,7 +131,7 @@ export default function SiteLayout() {
           <div className="max-w-xs">
             <SiteLogo />
             <p className="mt-4 text-sm leading-relaxed text-site-slate">
-              Aurely tidak berafiliasi dengan Spotify, Google, atau YouTube. Semua nama dan merek milik pemiliknya masing-masing.
+              Aurely aplikasi independen dan tidak berafiliasi dengan Apple, Google, atau layanan musik mana pun. Judul, nama artis, dan hak cipta lagu milik pemiliknya masing-masing.
             </p>
           </div>
           {(

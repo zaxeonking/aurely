@@ -35,7 +35,7 @@ export const PRIVACY: LegalDoc = {
           'Aplikasi bisa dipakai tanpa daftar atau login. Akun Aurely (masuk dengan Google) hanya opsional.',
           'Playlist, riwayat putar, pengaturan, dan lagu yang diunduh tersimpan di perangkatmu. Yang disalin ke server hanya yang disebut di bagian 4, saat kamu memakai akun atau fitur berbagi.',
           'Tidak ada iklan, SDK analitik, atau pelaporan error otomatis di dalam aplikasi.',
-          'Agar bisa mencari dan memutar lagu, aplikasi berhubungan langsung dengan layanan pihak ketiga (misalnya YouTube dan Spotify). Layanan itu bisa melihat alamat IP dan permintaan yang kamu kirim. Rinciannya ada di bagian 4.',
+          'Agar bisa mencari dan memutar lagu, aplikasi berhubungan langsung dengan layanan pihak ketiga. Layanan itu bisa melihat alamat IP dan permintaan yang kamu kirim. Rinciannya ada di bagian 4.',
         ],
       ],
     },
@@ -65,12 +65,9 @@ export const PRIVACY: LegalDoc = {
       body: [
         'Aplikasi menghubungi layanan berikut langsung dari perangkatmu, hanya saat fitur terkait dipakai. Setiap layanan memegang kebijakan privasinya sendiri dan kami tidak mengendalikannya. Semua layanan otomatis menerima alamat IP dan informasi teknis dasar (misalnya jenis perangkat) dari koneksimu.',
         [
-          'Spotify (open.spotify.com, api.spotify.com, api-partner.spotify.com): tautan playlist atau lagu yang kamu tempel dan kata kunci pencarianmu, untuk mengambil judul, artis, durasi, dan sampul. Audio dari Spotify tidak dipakai.',
-          'YouTube Music dan YouTube (music.youtube.com, www.youtube.com): judul dan artis lagu untuk pencarian, serta permintaan untuk memutar atau mengunduh audio.',
-          'Sumber lirik: LRCLIB (lrclib.net), NetEase Cloud Music (music.163.com), dan lyrics.ovh. Yang dikirim: judul, artis, dan durasi lagu.',
-          'iTunes Search (itunes.apple.com) dan MusicBrainz (musicbrainz.org): judul dan artis, untuk mencocokkan lagu yang judulnya beda aksara dan untuk saran lagu.',
-          'Layanan cadangan metadata (api.nexadev.my.id): tautan Spotify, hanya jika pengambilan langsung dari Spotify gagal.',
-          'Sumber audio cadangan pihak ketiga (app.kyzznekoo.my.id): tautan lagu Spotify. Fitur ini MATI secara bawaan dan baru aktif jika kamu menyalakannya di pengaturan unduhan.',
+          'Layanan musik, audio, dan metadata: kata kunci pencarian, tautan yang kamu tempel, serta judul dan artis lagu, untuk mencari, memutar, atau mengunduh lagu beserta sampulnya.',
+          'Layanan lirik: judul, artis, dan durasi lagu.',
+          'Sumber audio cadangan: tautan lagu. Fitur ini MATI secara bawaan dan baru aktif jika kamu menyalakannya di pengaturan unduhan.',
           'GitHub (github.com, api.github.com): memeriksa dan mengunduh pembaruan aplikasi. GitHub menerima alamat IP-mu seperti pada permintaan web biasa.',
           'Google Fonts (fonts.googleapis.com, fonts.gstatic.com): memuat huruf tampilan saat ada internet. Google menerima alamat IP-mu. Tanpa internet, aplikasi memakai huruf sistem.',
           'Akun dan sinkron Aurely (Google Firebase: Google Sign-In, Firebase Authentication, dan Cloud Firestore): hanya jika kamu masuk. Email, nama, alamat foto profil, playlist, artis yang diikuti, sebagian pengaturan, dan riwayat putar (sumber Listening Recap) disimpan di bawah ID akunmu dan hanya bisa dibaca akunmu. Menghapus akun ikut menghapusnya.',
@@ -184,7 +181,7 @@ export const TERMS: LegalDoc = {
       title: '3. Musik dan hak cipta',
       body: [
         'Semua lagu, lirik, dan sampul adalah milik pencipta, label, atau pemegang haknya masing-masing. Kami tidak memberimu lisensi atas konten tersebut.',
-        'Kamu sendiri yang bertanggung jawab memastikan caramu memakai aplikasi, termasuk memutar, mengunduh, dan menyimpan lagu untuk didengar offline, sesuai hukum hak cipta yang berlaku di tempatmu dan ketentuan layanan sumbernya (misalnya YouTube dan Spotify). Aturan itu bisa berbeda antarnegara dan bisa berubah.',
+        'Kamu sendiri yang bertanggung jawab memastikan caramu memakai aplikasi, termasuk memutar, mengunduh, dan menyimpan lagu untuk didengar offline, sesuai hukum hak cipta yang berlaku di tempatmu dan ketentuan layanan sumbernya. Aturan itu bisa berbeda antarnegara dan bisa berubah.',
         'Pemegang hak yang merasa ada pelanggaran bisa menghubungi kami lewat kontak di bagian 12, dengan menyebut lagu atau konten yang dimaksud. Kami akan menanggapinya dengan wajar.',
       ],
     },
@@ -193,7 +190,7 @@ export const TERMS: LegalDoc = {
       title: '4. Layanan pihak ketiga',
       body: [
         'Aurely bergantung pada layanan yang tidak kami kendalikan. Layanan itu bisa berubah, memblokir permintaan, atau berhenti kapan saja, dan itu bisa membuat sebagian atau seluruh fitur (pencarian, pemutaran, unduhan, lirik) gagal tanpa pemberitahuan. Kami tidak menjamin satu lagu tertentu selalu bisa ditemukan atau diputar.',
-        'Aurely tidak berafiliasi dengan, didukung, atau disponsori oleh Spotify, Google, YouTube, Apple, NetEase, atau layanan lain yang disebut. Semua nama dan merek itu milik pemiliknya masing-masing.',
+        'Aurely aplikasi independen dan tidak berafiliasi dengan Apple, Google, atau layanan musik mana pun. Semua nama dan merek milik pemiliknya masing-masing.',
       ],
     },
     {

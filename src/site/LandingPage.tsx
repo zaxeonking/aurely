@@ -17,7 +17,7 @@ const SCENARIOS: Readonly<Record<string, { title: string; text: string }>> = {
   },
   tautan: {
     title: 'Mulai dari tautan',
-    text: 'Tempel tautan playlist atau lagu Spotify, atau cari lewat judul. Aurely menyusunnya jadi daftar putar dan mencarikan audionya. Playlist buatan sendiri juga bisa.',
+    text: 'Tempel tautan playlist atau lagu, atau cari lewat judul. Aurely menyusunnya jadi daftar putar dan mencarikan audionya. Playlist buatan sendiri juga bisa.',
   },
   suara: {
     title: 'Enak didengar',
@@ -60,7 +60,7 @@ const FAQ: ReadonlyArray<{ q: string; a: ReactNode }> = [
     q: 'Lagunya diambil dari mana?',
     a: (
       <>
-        Judul, artis, dan sampul diambil dari tautan Spotify. Audionya dicari di YouTube Music dan YouTube. Hak cipta tetap milik pemiliknya; baca juga{' '}
+        Aurely mencari lagu dari layanan pihak ketiga dan tidak menyimpan atau menjual musik. Hak cipta tetap milik pemiliknya; baca juga{' '}
         <Link to="/terms" className="text-site-green underline underline-offset-2">
           Ketentuan Layanan
         </Link>
@@ -222,7 +222,7 @@ export default function LandingPage() {
                 <p className="mt-3 text-[1.0625rem] leading-[1.6] text-site-slate">{SCENARIOS.tautan.text}</p>
               </div>
               <p aria-hidden="true" className="mt-auto truncate rounded-full bg-site-paper px-4 py-3 text-sm text-site-slate">
-                open.spotify.com/playlist/…
+                Tempel tautan playlist…
               </p>
             </article>
           </Reveal>
