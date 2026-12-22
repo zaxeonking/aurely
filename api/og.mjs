@@ -1,8 +1,3 @@
-// Poster pratinjau 1200x630 untuk tautan /p/<kode> yang ditempel di chat (og:image dari api/p.mjs).
-// PLAYLIST: poster kipas tiga sampul (tengah tegak, kiri-kanan miring 9 derajat) + judul + jumlah lagu, SAMA dengan poster di
-// aplikasi (androidApp/.../ui/library/PlaylistPoster.kt; angka tata letak harus sama). LAGU tunggal: kartu panel seperti sebelumnya.
-// Satori (mesin gambar @vercel/og) belum mendukung blur, jadi latar = sampul diperbesar + lapisan gelap.
-// Ganti latar poster playlist: BACKDROP ('cover' | 'paper'), samakan dengan POSTER_BACKDROP di aplikasi.
 import { ImageResponse } from '@vercel/og';
 import { loadShared, normalizeCode, summarize } from './_share.mjs';
 
@@ -10,20 +5,14 @@ export const config = { runtime: 'edge' };
 
 const MAX_COVER_BYTES = 3 * 1024 * 1024;
 
-// UKURAN KELUARAN. Tata letak tetap digambar di kanvas 1200x630 (angka di bawah tidak berubah), tetapi PNG yang dikirim
-// diperkecil lewat transform scale. WhatsApp membuang og:image yang lebih dari ~300 KB (Telegram/Discord tidak seketat itu),
-// dan PNG foto 1200x630 gampang 600 KB - 1 MB. 600x315 membuatnya jauh di bawah batas. Ubah OUT_W (mis. 800) bila mau lebih
-// tajam, lalu samakan og:image:width/height di api/p.mjs (OUT_H = OUT_W * 630 / 1200).
 const OUT_W = 600;
 const OUT_H = Math.round((OUT_W * 630) / 1200);
 const OUT_SCALE = OUT_W / 1200;
 
-/** Ukuran dari kanvas 1200x630 ke ukuran keluaran (tanpa transform: Satori menskalakan dari titik tengah, bukan pojok). */
 const px = (n) => Math.round(n * OUT_SCALE * 100) / 100;
 
 const FALLBACK = { kind: 'playlist', label: 'PLAYLIST', title: 'Aurely', subtitle: 'Dengarkan bersama', count: 0, cover: null, covers: [] };
 
-// Tata letak poster playlist (1200x630). SAMA dengan PlaylistPoster.kt.
 const CENTER = 330;
 const SIDE = 290;
 const SIDE_DX = 215;
@@ -34,27 +23,21 @@ const RADIUS = 36;
 const TITLE_BASELINE = 492;
 const COUNT_BASELINE = 548;
 const TEXT_MAX_W = 1020;
-const BACKDROP = 'cover'; // 'cover' = latar gelap, 'paper' = kertas terang. (Foto sampul tidak lagi dipakai sebagai latar: terlalu berat untuk WhatsApp.)
+const BACKDROP = 'cover';
 const FALLBACK_GRADIENTS = [
   'linear-gradient(135deg,#6d28d9,#2563eb)',
   'linear-gradient(135deg,#be185d,#f97316)',
   'linear-gradient(135deg,#047857,#0ea5e9)',
 ];
 
-/**
- * Unduh sampul lebih dulu dan jadikan data URL. Bila sampul gagal/lambat/terlalu besar/bukan gambar, poster tetap dibuat
- * tanpa sampul (Satori melempar galat di tengah stream bila <img> gagal dimuat, dan itu tidak bisa ditangkap).
- */
 async function inlineCover(src) {
   if (!src) return null;
   try {
-    // Minta jpeg/png saja: Google/Deezer memberi webp bila Accept membolehkan, dan Satori gagal membaca webp (galat di tengah stream).
     const r = await fetch(src, { signal: AbortSignal.timeout(2000), headers: { accept: 'image/jpeg,image/png,image/gif;q=0.9' } });
     if (!r.ok) return null;
     const buf = await r.arrayBuffer();
     if (buf.byteLength === 0 || buf.byteLength > MAX_COVER_BYTES) return null;
     const bytes = new Uint8Array(buf);
-    // Jenis dari ISI berkas, bukan header content-type (sering salah): hanya png/jpeg/gif yang lolos.
     const type =
       bytes[0] === 0xff && bytes[1] === 0xd8 ? 'image/jpeg'
       : bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 ? 'image/png'
@@ -71,7 +54,6 @@ async function inlineCover(src) {
 
 const el = (type, style, children) => ({ type, props: { style, children } });
 
-/** Satu sampul kipas: kotak bersudut bulat, dirotasi di sekitar titik tengahnya (cx, cy). Semua angka dalam kanvas 1200x630. */
 function fanCover(src, size, cx, cy, rotation, fallbackBg) {
   const box = {
     display: 'flex',
@@ -172,9 +154,6 @@ export default async function handler(request) {
       found = true;
     }
   }
-  // Sampul diunduh lebih dulu (paralel); yang gagal jadi null dan poster tetap dibuat dengan sampul cadangan.
-  // Kandidat (maks. 12) dicoba paralel; 3 yang berhasil dipakai, kurang dari 3 diulang. Satu sampul rusak tidak lagi
-  // meninggalkan kotak kosong selama masih ada sampul lain yang bisa dimuat.
   if (summary.kind === 'song') {
     summary = { ...summary, cover: await inlineCover(summary.cover) };
   } else {
@@ -187,7 +166,6 @@ export default async function handler(request) {
     width: OUT_W,
     height: OUT_H,
     headers: {
-      // Poster gagal (tautan mati/server sibuk) jangan di-cache lama supaya cepat pulih.
       'cache-control': found ? 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400' : 'public, max-age=60, s-maxage=60',
     },
   });

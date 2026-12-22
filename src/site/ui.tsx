@@ -6,7 +6,6 @@ export const WRAP = 'mx-auto w-full max-w-6xl px-5 lg:px-8'
 export const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-green focus-visible:ring-offset-2 focus-visible:ring-offset-site-fog'
 export const H2 = 'font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-5xl'
 
-/** Tombol unduh APK (satu-satunya gaya tombol utama di situs). Hanya dirender saat unduhan tidak dijeda. */
 export function DownloadButton({ className = '', label = 'Unduh APK' }: { className?: string; label?: string }) {
   return (
     <a
@@ -20,7 +19,6 @@ export function DownloadButton({ className = '', label = 'Unduh APK' }: { classN
   )
 }
 
-/** Muncul sekali saat masuk layar (fade + geser 16px). Langsung tampil bila gerakan dikurangi atau IntersectionObserver tidak ada. */
 export function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(
@@ -58,7 +56,6 @@ export interface Release {
   date: string | null
 }
 
-/** Data rilis asli dari GitHub (tag, ukuran aurely.apk, tanggal). Null bila belum termuat atau gagal: UI tidak menampilkan angka karangan. */
 export function useLatestRelease(enabled: boolean): Release | null {
   const [release, setRelease] = useState<Release | null>(null)
   useEffect(() => {

@@ -14,7 +14,6 @@ const KINDS: ReadonlyArray<{ id: Kind; label: string; label_gh: string }> = [
 const MAX_MESSAGE = 1000
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-green focus-visible:ring-offset-2 focus-visible:ring-offset-site-fog'
 
-/** Susun judul dan isi pesan dari isian formulir. Dipakai untuk email maupun GitHub Issue. */
 function compose(kind: Kind, rating: number, message: string, name: string, device: string) {
   const label = KINDS.find((k) => k.id === kind)?.label ?? 'Masukan'
   const summary = message.trim().replace(/\s+/g, ' ').slice(0, 60)
@@ -28,11 +27,6 @@ function compose(kind: Kind, rating: number, message: string, name: string, devi
   return { title, body: lines.join('\n') }
 }
 
-/**
- * Formulir saran dan ulasan. Aurely tidak punya server sendiri, jadi pesan tidak disimpan di sini:
- * tombol kirim membuka email (jika VITE_CONTACT_EMAIL diisi) atau GitHub Issue yang sudah terisi.
- * Pengguna masih bisa mengubah dan harus menekan kirim sendiri di tujuan itu.
- */
 export default function FeedbackSection() {
   const [kind, setKind] = useState<Kind>('saran')
   const [rating, setRating] = useState(0)

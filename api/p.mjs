@@ -1,15 +1,8 @@
-// Halaman tautan bagikan: https://<domain>/p/<kode>  (vercel.json: /p/:code -> /api/p?code=:code).
-// Data dibaca lewat ./_share.mjs: kode a... dari server Aurely (`GET api.aurely.my.id/v1/together/share/get`),
-// kode u... dari Firestore `sharedPlaylists/<kode>` (../firestore.rules: `get` publik, `list` ditolak).
-// HTML kecil: judul, jumlah lagu, beberapa lagu, tombol "Buka di Aurely", cadangan unduh, plus tag Open Graph yang
-// menunjuk ke poster /api/og?code=<kode> (api/og.mjs) supaya tautan yang ditempel di WhatsApp/Telegram/Discord tampil sebagai poster.
-// Env Vercel: lihat _share.mjs.
 import { SITE, esc, loadShared, normalizeCode, summarize } from './_share.mjs';
 
 const APP_ID = 'id.my.aurely.app';
 const SHOW_TRACKS = 5;
 
-/** Asal situs dari permintaan (domain kustom / preview), cadangan SITE. */
 function originOf(req) {
   const h = req.headers || {};
   const host = String(h['x-forwarded-host'] || h.host || '').split(',')[0].trim();
@@ -81,7 +74,6 @@ li span{color:var(--muted);font-size:.82rem}
 ${body}
 </main>
 <script>
-// Chrome Android: intent:// membuka app bila terpasang, bila tidak jatuh ke halaman unduh. Peramban lain memakai aurely://.
 (function(){var a=document.getElementById('open');if(!a)return;
 if(/Android/i.test(navigator.userAgent)){var fb=encodeURIComponent(location.origin+'/');
 a.href='intent://p/${esc(code || '')}#Intent;scheme=aurely;package=${APP_ID};S.browser_fallback_url='+fb+';end';}})();
@@ -125,7 +117,6 @@ function render(code, data, origin) {
         s.kind === 'song'
           ? `${s.subtitle ? s.subtitle + ' · ' : ''}Dengarkan di Aurely`
           : `Playlist ${count} lagu dibagikan lewat Aurely.`,
-      // Poster 600x315 (ringan untuk WhatsApp) dibuat server (api/og.mjs) dari sampul + judul + artis/jumlah lagu.
       image: `${origin}/api/og?code=${code}`,
       url: `${origin}/p/${code}`,
       code,

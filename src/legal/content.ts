@@ -1,11 +1,5 @@
 import { LEGAL_UPDATED } from '../config/site'
 
-/**
- * Isi dokumen hukum. Satu sumber untuk halaman web (/privacy, /terms) dan halaman Pengaturan di APK.
- * `body`: string = paragraf, string[] = daftar butir.
- * Ubah isi di sini SAJA, lalu perbarui LEGAL_UPDATED di config/site.ts.
- * Setiap pernyataan tentang data/izin/layanan harus tetap cocok dengan kode (lihat scripts/setup-android.mjs untuk izin).
- */
 export interface LegalSection {
   id: string
   title: string
@@ -71,7 +65,7 @@ export const PRIVACY: LegalDoc = {
           'GitHub (github.com, api.github.com): memeriksa dan mengunduh pembaruan aplikasi. GitHub menerima alamat IP-mu seperti pada permintaan web biasa.',
           'Google Fonts (fonts.googleapis.com, fonts.gstatic.com): memuat huruf tampilan saat ada internet. Google menerima alamat IP-mu. Tanpa internet, aplikasi memakai huruf sistem.',
           'Akun dan sinkron Aurely (Google Firebase: Google Sign-In, Firebase Authentication, dan Cloud Firestore): hanya jika kamu masuk. Email, nama, alamat foto profil, playlist, artis yang diikuti, sebagian pengaturan, dan riwayat putar (sumber Listening Recap) disimpan di bawah ID akunmu dan hanya bisa dibaca akunmu. Menghapus akun ikut menghapusnya.',
-          'Cadangan cloud dan foto profil kustom (server kami, disimpan di Backblaze B2): hanya jika kamu menekan Cadangkan ke cloud atau memasang foto sendiri. Berkas dan foto disimpan di bawah ID akunmu dan ikut terhapus saat akun dihapus.',
+          'Cadangan cloud dan foto profil kustom (server kami, disimpan di Backblaze B2): hanya jika kamu menekan Cadangkan ke cloud atau memasang foto sendiri. Berkas dan salinan foto ini disimpan di bawah ID akunmu dan ikut terhapus saat akun dihapus. Foto buatan sendiri juga bersifat publik: salinan kedua diunggah ke server kami supaya tampil di profil, chat, dan room. Salinan itu tidak rahasia, siapa pun yang punya tautannya bisa melihatnya tanpa masuk. Menghapus foto atau akun akan menghapus salinan publik ini, walau perangkat atau cache yang sudah memuatnya bisa menyimpannya sementara.',
           'Tautan bagikan playlist (server kami, atau Firestore jika dibuat dengan akun): hanya jika kamu membuat tautan. Nama playlist dan rincian lagunya (bukan berkas audio) disimpan dan bisa dilihat siapa saja yang memegang tautannya. Tautan bisa dicabut oleh pembuatnya.',
           'Teman dan chat pribadi (Google Firebase Cloud Firestore dan Cloud Messaging, serta server kami): hanya jika kamu masuk dan memakainya. Yang disimpan: ID, username, permintaan pertemanan, daftar teman, daftar blokir, pesan pribadi (termasuk lagu dan undangan Listen Together yang kamu kirim), waktu pesan sampai dan dibaca, poin gelar, serta, kecuali kamu matikan, lagu yang sedang kamu putar, yang bisa dilihat teman yang sudah kamu terima. Playlist bareng menyimpan nama playlist, anggota, lagu, siapa yang menambahkannya, dan siapa memutar lagu apa serta kapan; siapa pun yang punya tautan undangan bisa melihat nama playlist dan anggotanya, dan hanya teman pemilik yang bisa bergabung. Tidak ada daftar pengguna publik: pengguna lain yang masuk dan tahu ID persismu bisa melihat nama, foto, username, dan poin gelar kamu. Kalau kamu belum memilih username, dibuatkan dari nama akunmu. Pesan bisa dibaca kamu dan teman itu; pesan tidak dienkripsi ujung ke ujung, jadi secara teknis bisa kami akses. Menghapus teman menyembunyikan chat tetapi riwayatnya disimpan dan muncul lagi jika berteman lagi. Hapus chat hanya menyembunyikan chat di HP itu, tidak menghapusnya dari server atau HP teman. Untuk mengirim notifikasi, server kami membaca permintaan atau pesan itu dan meneruskannya lewat Google. Menghapus akun ikut menghapus data ini, kecuali lagu yang kamu tambahkan dan riwayat putarmu di playlist bareng milik orang lain, yang tetap tersimpan dengan ID kamu.',
           'Dengar Bareng (server kami): hanya selama kamu berada di room. Lagu dan antrean milik host, posisi putar, nama depan, avatar atau foto profil, reaksi, dan saran lagu diteruskan ke anggota room. Token login hanya dipakai untuk memverifikasi akun. Data room tidak disimpan setelah room ditutup, paling lama 12 jam.',

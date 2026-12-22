@@ -1,14 +1,13 @@
+import { lazy, Suspense } from 'react'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import LandingPage from './LandingPage'
 import SiteLayout from './SiteLayout'
 import SiteLegalPage from './SiteLegalPage'
 
-/**
- * Aplikasi untuk peramban biasa. Aurely tidak punya versi web: satu-satunya halaman adalah landing untuk
- * memasang APK, ditambah Kebijakan Privasi dan Ketentuan Layanan. Alamat lain (/search, /library, dst.)
- * dialihkan ke "/". Versi lengkap (pemutar, pengaturan) hanya dimuat di APK lewat src/App.tsx.
- */
+const AdminPage = lazy(() => import('../admin/AdminPage'))
+
 const router = createBrowserRouter([
+  { path: '/admin', element: <Suspense fallback={null}><AdminPage /></Suspense> },
   {
     element: <SiteLayout />,
     children: [

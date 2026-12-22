@@ -1,29 +1,15 @@
-// Pustaka bersama untuk halaman tautan bagikan /p/<kode> (api/p.mjs, runtime Node) dan poster pratinjau /api/og (api/og.mjs, edge).
-// Awalan "_" supaya Vercel tidak menjadikannya fungsi sendiri. Murni fetch + string, jalan di Node maupun edge.
-//
-// Env Vercel (server saja, JANGAN diawali VITE_):
-//   SHARE_API_URL       = https://api.aurely.my.id        tautan tanpa akun (awalan "a"), server Aurely; bawaan alamat ini
-//   FIREBASE_API_KEY    = AIza...                         tautan akun (awalan "u"), dokumen Firestore sharedPlaylists/<kode>
-//   FIREBASE_PROJECT_ID = aurely-id                  bawaan aurely-id
-
-export const CODE_RE = /^[au][2-9a-hjkmnp-z]{9}$/; // sama dengan ShareCode.kt
+export const CODE_RE = /^[au][2-9a-hjkmnp-z]{9}$/;
 export const SITE = 'https://aurely.my.id';
 
 export function isValidCode(code) {
   return typeof code === 'string' && CODE_RE.test(code);
 }
 
-/** Ambil kode dari query (?code=...), huruf kecil; '' bila tidak sah. */
 export function normalizeCode(raw) {
   const s = String(Array.isArray(raw) ? raw[0] : raw || '').toLowerCase();
   return isValidCode(s) ? s : '';
 }
 
-/**
- * Ambil playlist bagikan.
- * Hasil: { status: 'ok', title, tracks } | { status: 'not_found' | 'busy' | 'unconfigured' | 'error' }.
- * tracks = [{ title, artist, cover }] (cover hanya https://, selain itu null).
- */
 export async function loadShared(code, env) {
   if (!isValidCode(code)) return { status: 'not_found' };
   try {
@@ -69,7 +55,6 @@ async function fromFirestore(code, env) {
   return tracks ? { status: 'ok', title: title.trim(), tracks } : { status: 'error' };
 }
 
-/** Kunci pendek dari aplikasi: t judul, a artis, c sampul. Lagu tanpa judul dilewati; null bila tidak ada satu pun. */
 export function parseTracks(raw) {
   if (!Array.isArray(raw)) return null;
   const out = [];
@@ -84,12 +69,9 @@ export function parseTracks(raw) {
   return out.length ? out : null;
 }
 
-/** Ringkasan untuk poster. Satu lagu = kartu lagu (judul + artis); lebih dari satu = kartu playlist. */
 export function summarize({ title, tracks }) {
   const count = tracks.length;
   const cover = (tracks.find((t) => t.cover) || {}).cover || null;
-  // Sampul berbeda untuk kipas di poster playlist: `candidates` (maks. 12, cadangan bila ada yang rusak) dan `covers` (3 pertama,
-  // kurang dari 3 diulang berurutan supaya sampul samping tidak kosong; samakan dengan fanCovers() di aplikasi).
   const candidates = uniqueCovers(tracks, 12);
   const covers = padFan(candidates.slice(0, 3));
   if (count === 1) {
@@ -98,7 +80,6 @@ export function summarize({ title, tracks }) {
   return { kind: 'playlist', label: 'PLAYLIST', title, subtitle: `${count} lagu`, count, cover, covers, candidates };
 }
 
-/** Alamat sampul berbeda urut dari lagu pertama (maks. [limit]). YouTube `vi_webp/...webp` diganti `vi/...jpg` (webp tidak didukung pembuat poster). */
 export function uniqueCovers(tracks, limit) {
   const out = [];
   for (const t of tracks) {
@@ -109,7 +90,6 @@ export function uniqueCovers(tracks, limit) {
   return out;
 }
 
-/** Isi sampai 3 sampul: [A] -> [A,A,A], [A,B] -> [A,B,A]; kosong tetap kosong. */
 export function padFan(list) {
   if (!list.length) return [];
   return Array.from({ length: 3 }, (_, i) => list[i % list.length]);

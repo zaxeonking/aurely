@@ -2,7 +2,6 @@ import { ChevronDown, Download, Ellipsis, Pause, SkipBack, SkipForward } from 'l
 import { useEffect, useState } from 'react'
 import EqBars from './EqBars'
 
-/** Lirik karangan sendiri, hanya untuk ilustrasi. */
 const LYRICS = [
   'Lampu kota menyala satu-satu',
   'Kita jalan pelan di malam ini',
@@ -18,10 +17,6 @@ function clock(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 }
 
-/**
- * Tampilan pemutar Aurely (ilustrasi statis, bukan layar tangkapan). Satu-satunya gerak di halaman:
- * lirik berpindah baris tiap beberapa detik. Tidak bergerak bila pengguna meminta gerakan dikurangi.
- */
 export default function PhoneMock() {
   const [line, setLine] = useState(1)
 
@@ -46,7 +41,6 @@ export default function PhoneMock() {
             <Ellipsis className="h-6 w-6" />
           </div>
 
-          {/* Sampul: lingkaran bergaris seperti label piringan hitam. */}
           <div
             className="mx-auto mt-5 aspect-square w-[82%] shrink-0 rounded-lg"
             style={{
@@ -67,7 +61,6 @@ export default function PhoneMock() {
             </span>
           </div>
 
-          {/* Lirik: jendela tiga baris, baris aktif putih. */}
           <div className="mt-4 shrink-0 overflow-hidden" style={{ height: LINE_H * 3 }}>
             <div className="transition-transform duration-500 ease-out" style={{ transform: `translateY(${-(line - 1) * LINE_H}px)` }}>
               {LYRICS.map((text, index) => (
@@ -100,7 +93,6 @@ export default function PhoneMock() {
         </div>
       </div>
 
-      {/* Notifikasi pemutar: menunjukkan musik tetap bisa dikendalikan dari luar app. */}
       <div className="absolute -bottom-16 -left-10 hidden w-[15.5rem] rounded-2xl bg-[#242424] p-3 text-ink shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)] ring-1 ring-white/10 lg:block">
         <div className="flex items-center gap-2 text-[10px] text-ink-muted">
           <EqBars className="!h-3" />

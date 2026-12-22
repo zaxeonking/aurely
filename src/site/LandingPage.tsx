@@ -144,7 +144,6 @@ export default function LandingPage() {
 
   return (
     <>
-      {/* Hero */}
       <section aria-labelledby="judul" className={`${WRAP} grid items-center gap-14 pb-6 pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10 lg:pt-14`}>
         <div>
           <h1 id="judul" className="font-display text-[2.9rem] font-extrabold leading-[0.96] tracking-[-0.035em] sm:text-[4.25rem] lg:text-[5.25rem]">
@@ -178,7 +177,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Fitur: komposisi berbeda per kebutuhan */}
       <section id="fitur" aria-labelledby="judul-fitur" className={`${WRAP} mt-24 scroll-mt-16 lg:mt-32`}>
         <Reveal>
           <h2 id="judul-fitur" className={`${H2} max-w-2xl`}>
@@ -253,7 +251,6 @@ export default function LandingPage() {
         </Reveal>
       </section>
 
-      {/* Pusat unduhan */}
       <section id="unduh" aria-labelledby="judul-unduh" className="mt-24 scroll-mt-16 border-y border-site-line bg-site-paper lg:mt-32">
         <div className={`${WRAP} grid gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:py-24`}>
           <Reveal>
@@ -315,7 +312,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Platform */}
       <section id="platform" aria-labelledby="judul-platform" className={`${WRAP} mt-24 scroll-mt-16 lg:mt-32`}>
         <Reveal>
           <h2 id="judul-platform" className={`${H2} max-w-xl`}>
@@ -339,7 +335,6 @@ export default function LandingPage() {
         </Reveal>
       </section>
 
-      {/* Tanya jawab */}
       <section id="tanya" aria-labelledby="judul-tanya" className={`${WRAP} mt-24 grid scroll-mt-16 gap-10 lg:mt-32 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
         <Reveal>
           <h2 id="judul-tanya" className={H2}>
@@ -349,7 +344,6 @@ export default function LandingPage() {
         <Faq />
       </section>
 
-      {/* Bantuan: saran dan ulasan */}
       <div className="scroll-mt-16">
         <FeedbackSection />
       </div>

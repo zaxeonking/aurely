@@ -18,10 +18,6 @@ const NAV: ReadonlyArray<readonly [string, string]> = [
   ['Bantuan', 'masukan'],
 ]
 
-/**
- * Kerangka situs: header, konten, footer. Area scroll ada di wadah ini (bukan window) karena index.css mengunci
- * html/body/#root. Situs memakai tema gelap (index.html juga gelap).
- */
 export default function SiteLayout() {
   const { pathname, hash } = useLocation()
   const scroller = useRef<HTMLDivElement>(null)

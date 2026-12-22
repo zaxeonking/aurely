@@ -1,6 +1,3 @@
-// Halaman tautan teman: https://<domain>/f/<kode>  (vercel.json: /f/:code -> /api/f?code=:code).
-// TANPA basis data: halaman hanya menampilkan kode dan tombol "Buka di Aurely". Nama/foto pemilik kode TIDAK dibaca di sini.
-// Tautan hanya membuka halaman Teman di app; permintaan tetap dikirim lewat ketukan pengguna. Kode = ID 12 karakter.
 import { SITE, esc } from './_share.mjs';
 
 const APP_ID = 'id.my.aurely.app';
@@ -64,7 +61,6 @@ a.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 ${body}
 </main>
 <script>
-// Chrome Android: intent:// membuka app bila terpasang, bila tidak jatuh ke halaman unduh. Peramban lain memakai aurely://.
 (function(){var a=document.getElementById('open');if(!a)return;
 if(/Android/i.test(navigator.userAgent)){var fb=encodeURIComponent(location.origin+'/');
 a.href='intent://f/${esc(code || '')}#Intent;scheme=aurely;package=${APP_ID};S.browser_fallback_url='+fb+';end';}})();

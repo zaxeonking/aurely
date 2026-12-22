@@ -1,4 +1,3 @@
-/** Logo untuk latar terang. Bentuk sama dengan components/ui/Logo (yang untuk latar gelap di APK). */
 export default function SiteLogo() {
   return (
     <span className="flex items-center gap-2.5">

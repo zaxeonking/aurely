@@ -1,4 +1,3 @@
-/** Empat batang yang sama dengan logo, bergerak pelan. Statis bila pengguna meminta gerakan dikurangi (aturan global di index.css). */
 export default function EqBars({ className = '', color = '#1DB954' }: { className?: string; color?: string }) {
   const bars = [
     { h: 'h-2', delay: '0s', dur: '1.1s' },

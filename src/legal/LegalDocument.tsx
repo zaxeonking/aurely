@@ -3,7 +3,6 @@ import { CONTACT_EMAIL } from '../config/site'
 import type { LegalDoc } from './content'
 
 const TONES = {
-  /** Di dalam APK (tema gelap aplikasi). */
   app: {
     root: 'text-ink',
     muted: 'text-ink-muted',
@@ -13,7 +12,6 @@ const TONES = {
     box: 'bg-card',
     heading: 'font-display',
   },
-  /** Di situs web (tema terang, huruf bacaan serif). */
   site: {
     root: 'font-reading text-site-ink',
     muted: 'text-site-slate',
@@ -25,7 +23,6 @@ const TONES = {
   },
 } as const
 
-/** Isi dokumen hukum. Dipakai halaman web (/privacy, /terms) dan halaman Pengaturan di APK, jadi tidak membawa kerangka halaman sendiri. */
 export default function LegalDocument({ doc, tone = 'app' }: { doc: LegalDoc; tone?: keyof typeof TONES }) {
   const t = TONES[tone]
   const base = tone === 'site' ? 'text-[1.0625rem] leading-[1.7]' : 'text-[15px] leading-relaxed'

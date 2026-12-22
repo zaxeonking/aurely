@@ -1,4 +1,3 @@
-// Halaman undangan playlist bareng: /c/<id>. Tanpa basis data; hanya membuka app.
 export default function handler(req, res) {
   const id = String(req.query?.code ?? '');
   const ok = /^[A-Za-z0-9]{20}$/.test(id);
