@@ -2,7 +2,7 @@ import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { DISTRIBUTION_PAUSED, REPO_URL } from '../config/apk'
-import { CONTACT_EMAIL } from '../config/site'
+import { CONTACT_EMAIL, DONATE_URL, MAKER_LINKS, MAKER_NAME, SOURCE_LINKS } from '../config/site'
 import SiteLogo from './SiteLogo'
 import { DownloadButton, FOCUS, WRAP } from './ui'
 
@@ -123,7 +123,7 @@ export default function SiteLayout() {
       </main>
 
       <footer className="mt-24 border-t border-site-line bg-site-paper">
-        <div className={`${WRAP} grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]`}>
+        <div className={`${WRAP} grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]`}>
           <div className="max-w-xs">
             <SiteLogo />
             <p className="mt-4 text-sm leading-relaxed text-site-slate">
@@ -140,6 +140,17 @@ export default function SiteLayout() {
                   <a key="m" href={anchor('masukan')}>Kirim masukan</a>,
                   <a key="g" href={ghUrl} target="_blank" rel="noopener noreferrer">{DISTRIBUTION_PAUSED ? 'GitHub Issues' : 'GitHub'}</a>,
                   CONTACT_EMAIL ? <a key="e" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <a key="e" href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">Kontak lewat Issues</a>,
+                ],
+              ],
+              [
+                'Pembuat',
+                [
+                  <span key="n" className="inline-block py-1.5 font-semibold text-site-ink">{MAKER_NAME}</span>,
+                  ...[...MAKER_LINKS, ...SOURCE_LINKS, ...(DONATE_URL ? [['Dukung pembuat', DONATE_URL] as const] : [])].map(([label, url]) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                      {label}
+                    </a>
+                  )),
                 ],
               ],
               ['Hukum', [<Link key="pv" to="/privacy">Kebijakan Privasi</Link>, <Link key="tm" to="/terms">Ketentuan Layanan</Link>]],
